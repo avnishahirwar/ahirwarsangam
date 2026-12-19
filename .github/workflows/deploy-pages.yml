@@ -3,12 +3,12 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, security/bind-messaging-participants]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: site-validation
+  group: site-validation-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   validate:
@@ -20,6 +20,12 @@ jobs:
           persist-credentials: false
       - name: Validate website pages and links
         run: node scripts/validate-site.mjs
+      - name: Validate messaging security migrations
+        run: node scripts/validate-messaging-security.mjs
+      - name: Validate authenticated community table privileges
+        run: node scripts/validate-community-truncate-privileges.mjs
+      - name: Validate authenticated non-client table privileges
+        run: node scripts/validate-authenticated-table-privileges.mjs
       - name: Check global location helper JavaScript syntax
         run: node --check assets/js/location-hierarchy.js
       - name: Validate global location data and bilingual picker
@@ -71,3 +77,13 @@ jobs:
           test -s supabase/migrations/202612190010_add_district_to_member_profiles.sql
           test -s supabase/migrations/20261218194303_index_foreign_key_lookup_columns.sql
           test -s supabase/migrations/20261218194540_guard_member_profile_ownership.sql
+          test -s supabase/migrations/20261219064821_bind_messaging_participants_and_recipients.sql
+          test -s supabase/migrations/20261219065248_tighten_member_messaging_rls_and_grants.sql
+          test -s supabase/migrations/20261219071000_revoke_anonymous_report_access.sql
+          test -s supabase/migrations/20261219143000_restrict_anonymous_community_table_grants.sql
+          test -s supabase/migrations/20261219160000_revoke_authenticated_community_truncate.sql
+          test -s supabase/migrations/20261219170000_revoke_authenticated_nonclient_table_privileges.sql
+          test -s supabase/migrations/20261219180000_scope_accepted_contact_rpc_definer.sql
+          test -s scripts/validate-messaging-security.mjs
+          test -s scripts/validate-community-truncate-privileges.mjs
+          test -s scripts/validate-authenticated-table-privileges.mjs

@@ -22,6 +22,8 @@ jobs:
         run: node scripts/validate-site.mjs
       - name: Validate messaging security migrations
         run: node scripts/validate-messaging-security.mjs
+      - name: Validate member profile privacy grants
+        run: node scripts/validate-member-profile-privacy.mjs
       - name: Validate authenticated community table privileges
         run: node scripts/validate-community-truncate-privileges.mjs
       - name: Validate authenticated non-client table privileges
@@ -87,3 +89,6 @@ jobs:
           test -s scripts/validate-messaging-security.mjs
           test -s scripts/validate-community-truncate-privileges.mjs
           test -s scripts/validate-authenticated-table-privileges.mjs
+          test -s supabase/migrations/20261219130000_restore_member_profile_column_privacy.sql
+          test -s supabase/migrations/20261219150000_finalize_member_profile_column_privacy.sql
+          test -s scripts/validate-member-profile-privacy.mjs

@@ -1,94 +1,85 @@
-name: Validate Ahirwar Samaj
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main, security/bind-messaging-participants]
-  workflow_dispatch:
-permissions:
-  contents: read
-concurrency:
-  group: site-validation-${{ github.ref }}
-  cancel-in-progress: true
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Validate website pages and links
-        run: node scripts/validate-site.mjs
-      - name: Validate messaging security migrations
-        run: node scripts/validate-messaging-security.mjs
-      - name: Validate member profile privacy grants
-        run: node scripts/validate-member-profile-privacy.mjs
-      - name: Validate authenticated community table privileges
-        run: node scripts/validate-community-truncate-privileges.mjs
-      - name: Validate authenticated non-client table privileges
-        run: node scripts/validate-authenticated-table-privileges.mjs
-      - name: Check global location helper JavaScript syntax
-        run: node --check assets/js/location-hierarchy.js
-      - name: Validate global location data and bilingual picker
-        run: node scripts/validate-location-data.mjs
-      - name: Check admin panel JavaScript syntax
-        run: node --check assets/js/admin-panel.js
-      - name: Check public community listings JavaScript syntax
-        run: node --check assets/js/community-listings.js
-      - name: Validate published contact details
-        run: |
-          for file in contact.html privacy.html terms.html refund.html hi/contact.html hi/privacy.html hi/terms.html hi/refund.html; do
-            grep -q 'Avnish Ahirwar' "$file"
-            grep -q 'avnishahirwar415@gmail.com' "$file"
-          done
-          for file in contact.html privacy.html terms.html refund.html; do grep -q 'Bhopal, Madhya Pradesh, India' "$file"; done
-          for file in hi/contact.html hi/privacy.html hi/terms.html hi/refund.html; do grep -q 'भोपाल, मध्य प्रदेश, भारत' "$file"; done
-      - name: Validate critical project files
-        run: |
-          test -s index.html
-          test -s hi/index.html
-          test -s robots.txt
-          test -s sitemap.xml
-          test -s llms.txt
-          test -s auth.html
-          test -s dashboard.html
-          test -s search.html
-          test -s membership.html
-          test -s admin.html
-          test -s hi/admin.html
-          test -s assets/js/admin-panel.js
-          test -s docs/ADMIN_SETUP.md
-          test -s supabase/functions/admin-user-directory/index.ts
-          test -s supabase/migrations/20261219123000_admin_operational_console_access.sql
-          test -s supabase/migrations/20261219124000_authenticated_member_profile_select_grant.sql
-          test -s supabase/migrations/20261219120000_admin_staff_content_read_policies.sql
-          test -s assets/js/location-hierarchy.js
-          test -s assets/js/community-listings.js
-          test -s events.html
-          test -s directory.html
-          test -s hi/events.html
-          test -s hi/directory.html
-          test -s contact.html
-          test -s hi/contact.html
-          test -s privacy.html
-          test -s hi/privacy.html
-          test -s supabase/migrations/202612190001_initial_schema.sql
-          test -s supabase/migrations/202612190007_legacy_table_grants.sql
-          test -s supabase/migrations/202612190009_global_location_and_short_memberships.sql
-          test -s supabase/migrations/202612190010_add_district_to_member_profiles.sql
-          test -s supabase/migrations/20261218194303_index_foreign_key_lookup_columns.sql
-          test -s supabase/migrations/20261218194540_guard_member_profile_ownership.sql
-          test -s supabase/migrations/20261219064821_bind_messaging_participants_and_recipients.sql
-          test -s supabase/migrations/20261219065248_tighten_member_messaging_rls_and_grants.sql
-          test -s supabase/migrations/20261219071000_revoke_anonymous_report_access.sql
-          test -s supabase/migrations/20261219143000_restrict_anonymous_community_table_grants.sql
-          test -s supabase/migrations/20261219160000_revoke_authenticated_community_truncate.sql
-          test -s supabase/migrations/20261219170000_revoke_authenticated_nonclient_table_privileges.sql
-          test -s supabase/migrations/20261219180000_scope_accepted_contact_rpc_definer.sql
-          test -s scripts/validate-messaging-security.mjs
-          test -s scripts/validate-community-truncate-privileges.mjs
-          test -s scripts/validate-authenticated-table-privileges.mjs
-          test -s supabase/migrations/20261219130000_restore_member_profile_column_privacy.sql
-          test -s supabase/migrations/20261219150000_finalize_member_profile_column_privacy.sql
-          test -s scripts/validate-member-profile-privacy.mjs
+import fs from 'node:fs';
+
+const stageMigration = fs.readFileSync('supabase/migrations/20261219130000_restore_member_profile_column_privacy.sql', 'utf8').toLowerCase();
+const finalizeMigration = fs.readFileSync('supabase/migrations/20261219150000_finalize_member_profile_column_privacy.sql', 'utf8').toLowerCase();
+const locationPrivacy = fs.readFileSync('supabase/migrations/202612190010_add_district_to_member_profiles.sql', 'utf8').toLowerCase();
+const basePrivacy = fs.readFileSync('supabase/migrations/202612190002_secure_profile_search.sql', 'utf8').toLowerCase();
+const en = fs.readFileSync('dashboard.html', 'utf8');
+const hi = fs.readFileSync('hi/dashboard.html', 'utf8');
+const admin = fs.readFileSync('assets/js/admin-panel.js', 'utf8');
+const searchEn = fs.readFileSync('search.html', 'utf8');
+const searchHi = fs.readFileSync('hi/search.html', 'utf8');
+const errors = [];
+
+function requireText(source, text, message) {
+  if (!source.includes(text.toLowerCase())) errors.push(message);
+}
+
+// Stage 1 must add the privacy-safe RPC and policy helpers without cutting off
+// the currently deployed dashboard's legacy column reads.
+requireText(stageMigration, 'private.can_request_contact_profile(profile_id)', 'Contact-request inserts must use a server-side owner/block helper.');
+requireText(stageMigration, 'private.can_read_contact_request(profile_id, requester_id)', 'Contact-request reads must use a server-side participant helper.');
+requireText(stageMigration, 'private.can_respond_to_contact_request(profile_id, requester_id)', 'Contact-request responses must use a server-side recipient helper.');
+requireText(stageMigration, 'private.is_valid_accepted_contact_pair(contact_request_id, requester_id, recipient_id)', 'Conversation creation must verify the accepted request participant pair.');
+requireText(stageMigration, "cr.status = 'accepted'", 'The accepted-contact RPC must return accepted requests only.');
+requireText(stageMigration, 'cr.requester_id = (select auth.uid())', 'The accepted-contact RPC must be scoped to the signed-in user.');
+requireText(stageMigration, 'mp.created_by = (select auth.uid())', 'The accepted-contact RPC must match the profile creator.');
+requireText(stageMigration, 'mp.profile_owner_id = (select auth.uid())', 'The accepted-contact RPC must match the profile owner.');
+requireText(stageMigration, 'revoke all on function public.get_my_accepted_contact_participants() from public, anon', 'The accepted-contact RPC must not be executable by public or anon.');
+requireText(stageMigration, 'grant execute on function public.get_my_accepted_contact_participants() to authenticated', 'The accepted-contact RPC must be executable by authenticated members.');
+requireText(stageMigration, "has_table_privilege(\n    'authenticated', 'public.member_profiles', 'select'", 'Stage 1 must keep the legacy dashboard table grant until the new UI is deployed.');
+if (/revoke\s+select\s+on\s+table\s+public\.member_profiles\s+from\s+authenticated/i.test(stageMigration)) {
+  errors.push('Stage 1 must not revoke the legacy table-wide SELECT grant.');
+}
+
+// Stage 2 performs the access cutover after the RPC-based dashboard is live.
+requireText(finalizeMigration, 'revoke select on table public.member_profiles from authenticated', 'Stage 2 must revoke the table-wide member_profiles SELECT grant.');
+requireText(finalizeMigration, "has_table_privilege(\n    'authenticated', 'public.member_profiles', 'select'", 'Stage 2 must verify that inherited table-wide SELECT is also absent.');
+for (const sensitive of ['date_of_birth', 'consent_confirmed_at', 'created_by', 'profile_owner_id']) {
+  requireText(finalizeMigration, `has_column_privilege('authenticated', 'public.member_profiles', '${sensitive}', 'select')`, 'Stage 2 must verify that ' + sensitive + ' is no longer selectable.');
+}
+requireText(finalizeMigration, "has_column_privilege('authenticated', 'public.member_profiles', 'full_name', 'select')", 'Stage 2 must retain required safe profile fields.');
+requireText(finalizeMigration, "has_column_privilege('authenticated', 'public.member_profiles', 'district', 'select')", 'Stage 2 must retain district search access.');
+requireText(finalizeMigration, "has_function_privilege('anon', 'public.get_my_accepted_contact_participants()', 'execute')", 'Stage 2 must verify the RPC remains private from anon.');
+
+requireText(basePrivacy, 'grant select (', 'The original safe member profile column allow-list must remain in place.');
+requireText(basePrivacy, 'create or replace view public.public_member_profiles', 'The privacy-safe profile search view must remain available.');
+
+for (const sensitive of ['date_of_birth', 'consent_confirmed_at', 'created_by', 'profile_owner_id']) {
+  const allow = basePrivacy.match(/grant\s+select\s*\(([\s\S]*?)\)\s*on\s+public\.member_profiles\s+to\s+authenticated/i);
+  if (allow && allow[1].toLowerCase().includes(sensitive)) {
+    errors.push('The original SELECT allow-list must exclude ' + sensitive + '.');
+  }
+}
+if (/grant\s+select\s+on\s+public\.member_profiles\s+to\s+authenticated/i.test(stageMigration + '\n' + finalizeMigration)) {
+  errors.push('The privacy migrations must not re-grant table-wide SELECT.');
+}
+
+const baseGrants = [...basePrivacy.matchAll(/grant\s+select\s*\(([\s\S]*?)\)\s*on\s+public\.member_profiles\s+to\s+authenticated/gi)];
+const locationGrants = [...locationPrivacy.matchAll(/grant\s+select\s*\(([\s\S]*?)\)\s*on\s+public\.member_profiles\s+to\s+authenticated/gi)];
+const allowedColumns = new Set([...baseGrants, ...locationGrants].flatMap(grant => grant[1].split(',')).map(column => column.trim().toLowerCase()).filter(Boolean));
+requireText(locationPrivacy, 'grant select (country_iso3, admin1_code, admin2_region, admin2_code, district)', 'The additive location migration must preserve explicitly granted safe district fields.');
+for (const [label, source] of [['English dashboard', en], ['Hindi dashboard', hi], ['Admin panel', admin]]) {
+  const selects = [...source.matchAll(/\.from\(['\"]member_profiles['\"]\)\.select\(['\"]([^'\"]+)['\"]\)/gi)];
+  if (!selects.length) errors.push(label + ' must retain its expected member_profiles read path.');
+  for (const match of selects) {
+    const columns = match[1].split(',').map(column => column.trim().toLowerCase());
+    if (columns.includes('*') || columns.some(column => !allowedColumns.has(column))) {
+      errors.push(label + ' selects a column outside the safe member_profiles allow-list: ' + match[1]);
+    }
+  }
+  if (label !== 'Admin panel') {
+    requireText(source, "client.rpc('get_my_accepted_contact_participants')", label + ' must use the scoped accepted-contact RPC.');
+  }
+  if (/from\(['\"]member_profiles['\"]\)\.select\(['\"]created_by,profile_owner_id['\"]\)/i.test(source)) {
+    errors.push(label + ' must not select creator or profile-owner account IDs.');
+  }
+}
+requireText(searchEn, ".from('public_member_profiles')", 'English public search must use the privacy-safe profile view.');
+requireText(searchHi, ".from('public_member_profiles')", 'Hindi public search must use the privacy-safe profile view.');
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  process.exit(1);
+}
+console.log('Validated staged member-profile RPC rollout, final column grants, and privacy-safe dashboard reads.');

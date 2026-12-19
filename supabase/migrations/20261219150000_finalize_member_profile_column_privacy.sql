@@ -3,6 +3,15 @@
 -- SELECT grants remain available for the approved public/member fields.
 revoke select on table public.member_profiles from authenticated;
 
+-- REVOKE at table level also removes the temporary column grants. Restore only
+-- the explicit non-sensitive allow-list required by dashboards and location filters.
+GRANT SELECT (
+  id, profile_for, full_name, gender, age, marital_status,
+  country, state_region, city, education, occupation, about,
+  photo_path, visibility, status, created_at, updated_at,
+  country_iso3, admin1_code, admin2_region, admin2_code, district
+) ON public.member_profiles TO authenticated;
+
 do $verification$
 begin
   if exists (

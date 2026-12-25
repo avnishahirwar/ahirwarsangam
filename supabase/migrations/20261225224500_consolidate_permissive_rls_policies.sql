@@ -2,7 +2,7 @@
 -- For PUBLIC policies, split anonymous access to anon and fold the same published-row
 -- predicate into the authenticated staff policy. This preserves anon and authenticated access.
 -- For authenticated-only policy pairs, fold the exact old OR conditions into one policy.
--- No table, data, grant, function, payment or authentication setting is changed.
+-- No table, data, privileges, functions, payments or authentication settings are changed.
 
 -- Public community data: anon may read published rows; authenticated members may read
 -- published rows and staff may additionally read unpublished rows.

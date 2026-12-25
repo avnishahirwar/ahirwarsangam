@@ -14,7 +14,7 @@ const required = [
   'alter policy "consented published stories are public" on public.stories to anon',
   'rename to "admins or participants can read contact requests"',
   'or private.can_read_contact_request(profile_id, requester_id)',
-  'or private.can_respond_to_contact_request(profile_id, requester_id)',
+  'and private.can_respond_to_contact_request(profile_id, requester_id)',
   'or (select private.is_admin())',
   'rename to "admins or owners can read memberships"',
   'rename to "admins or owners can read payment orders"',

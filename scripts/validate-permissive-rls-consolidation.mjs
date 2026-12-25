@@ -7,10 +7,10 @@ const compact = sql.toLowerCase().replace(/\s+/g, ' ');
 
 const required = [
   'alter policy "published directory listings are public" on public.community_directory to anon',
-  'using ((published = true) or (select private.is_staff())) to authenticated',
+  'to authenticated using ((published = true) or (select private.is_staff()))',
   'alter policy "published events are public" on public.community_events to anon',
   'alter policy "active plans are public" on public.membership_plans to anon',
-  'using ((active = true) or (select private.is_admin())) to authenticated',
+  'to authenticated using ((active = true) or (select private.is_admin()))',
   'alter policy "consented published stories are public" on public.stories to anon',
   'rename to "admins or participants can read contact requests"',
   'or private.can_read_contact_request(profile_id, requester_id)',
@@ -29,7 +29,7 @@ for (const fragment of required) {
 
 const droppedPolicies = (compact.match(/drop policy if exists/g) || []).length;
 assert.equal(droppedPolicies, 7, 'Only the seven superseded duplicate policies should be dropped');
-assert.equal((compact.match(/alter policy/g) || []).length, 15, 'Expected 15 policy alterations/renames');
+assert.equal((compact.match(/alter policy/g) || []).length, 22, 'Expected 22 policy alterations/renames');
 assert.doesNotMatch(compact, /\b(drop table|truncate|delete from|revoke|grant)\b/, 'Migration must not change data or grants');
 
 function equalTruthTable(oldRule, newRule, variables) {

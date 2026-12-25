@@ -20,6 +20,8 @@ jobs:
           persist-credentials: false
       - name: Validate website pages and links
         run: node scripts/validate-site.mjs
+      - name: Validate bilingual sitemap alternates
+        run: node scripts/validate-bilingual-sitemap.mjs
       - name: Validate messaging security migrations
         run: node scripts/validate-messaging-security.mjs
       - name: Validate member profile privacy grants

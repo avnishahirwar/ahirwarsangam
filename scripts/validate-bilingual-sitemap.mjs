@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+
+const xml = fs.readFileSync('sitemap.xml', 'utf8');
+const pairs = [
+  ['/', '/hi/'],
+  ['/ahirwar-samaj', '/hi/ahirwar-samaj'],
+  ['/matrimony', '/hi/matrimony'],
+  ['/about', '/hi/about'],
+  ['/directory', '/hi/directory'],
+  ['/events', '/hi/events'],
+  ['/membership', '/hi/membership'],
+  ['/faq', '/hi/faq'],
+  ['/contact', '/hi/contact'],
+  ['/blog/', '/hi/blog/'],
+  ['/blog/ahirwar-matrimonial-biodata-guide.html', '/hi/blog/ahirwar-matrimonial-biodata-guide.html'],
+  ['/ai-integrations', '/hi/ai-integrations'],
+  ['/privacy.html', '/hi/privacy.html'],
+  ['/terms.html', '/hi/terms.html'],
+  ['/refund.html', '/hi/refund.html'],
+  ['/profiles/', '/hi/profiles/'],
+];
+const blocks = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)].map(m => m[1]);
+assert.ok(blocks.length > 0, 'Sitemap contains no URL entries');
+for (const [en, hi] of pairs) {
+  const enUrl = 'https://ahirwarsangam.com' + en;
+  const hiUrl = 'https://ahirwarsangam.com' + hi;
+  for (const [loc, expected] of [[enUrl, [['en', enUrl], ['hi', hiUrl], ['x-default', enUrl]]], [hiUrl, [['en', enUrl], ['hi', hiUrl], ['x-default', enUrl]]]]) {
+    const block = blocks.find(b => b.includes('<loc>' + loc + '</loc>'));
+    assert.ok(block, 'Missing sitemap URL: ' + loc);
+    for (const [lang, href] of expected) assert.ok(block.includes('hreflang="' + lang + '" href="' + href + '"'), 'Missing reciprocal ' + lang + ' alternate for ' + loc);
+  }
+}
+console.log('Validated reciprocal English/Hindi hreflang alternates for ' + pairs.length + ' URL pairs.');

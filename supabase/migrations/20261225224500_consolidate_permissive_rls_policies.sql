@@ -10,30 +10,30 @@ alter policy "Published directory listings are public"
   on public.community_directory to anon;
 alter policy "Staff can read all community directory entries"
   on public.community_directory
-  using ((published = true) or (select private.is_staff()))
-  to authenticated;
+  to authenticated
+  using ((published = true) or (select private.is_staff()));
 
 alter policy "Published events are public"
   on public.community_events to anon;
 alter policy "Staff can read all community events"
   on public.community_events
-  using ((published = true) or (select private.is_staff()))
-  to authenticated;
+  to authenticated
+  using ((published = true) or (select private.is_staff()));
 
 alter policy "Active plans are public"
   on public.membership_plans to anon;
 alter policy "Admins can read all membership plans"
   on public.membership_plans
-  using ((active = true) or (select private.is_admin()))
-  to authenticated;
+  to authenticated
+  using ((active = true) or (select private.is_admin()));
 
 alter policy "Consented published stories are public"
   on public.stories to anon;
 alter policy "Staff can read all community stories"
   on public.stories
+  to authenticated
   using (((published = true) and (consent_confirmed = true))
-         or (select private.is_staff()))
-  to authenticated;
+         or (select private.is_staff()));
 
 -- Contact-request SELECT: admins OR the requester/profile owner/creator allowed by
 -- the existing private.can_read_contact_request function.

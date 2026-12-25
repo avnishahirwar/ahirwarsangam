@@ -51,6 +51,13 @@ jobs:
           test -s robots.txt
           test -s sitemap.xml
           test -s llms.txt
+          test -s profiles/index.html
+          test -s hi/profiles/index.html
+          grep -q 'https://ahirwarsangam.com/profiles/' sitemap.xml
+          grep -q 'https://ahirwarsangam.com/hi/profiles/' sitemap.xml
+          grep -q 'https://ahirwarsangam.com/profiles/' llms.txt
+          grep -q 'https://ahirwarsangam.com/hi/profiles/' llms.txt
+          ! grep -q 'ahirwarsamaj.com' llms.txt
           test -s auth.html
           test -s dashboard.html
           test -s search.html

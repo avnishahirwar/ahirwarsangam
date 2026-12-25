@@ -20,15 +20,26 @@ const pairs = [
   ['/refund.html', '/hi/refund.html'],
   ['/profiles/', '/hi/profiles/'],
 ];
-const blocks = [...xml.matchAll(/<url>([\\s\\S]*?)<\\/url>/g)].map(m => m[1]);
+
+const blocks = xml.split(/(?=<url>)/).filter(block => block.startsWith('<url>'));
 assert.ok(blocks.length > 0, 'Sitemap contains no URL entries');
+
 for (const [en, hi] of pairs) {
   const enUrl = 'https://ahirwarsangam.com' + en;
   const hiUrl = 'https://ahirwarsangam.com' + hi;
-  for (const [loc, expected] of [[enUrl, [['en', enUrl], ['hi', hiUrl], ['x-default', enUrl]]], [hiUrl, [['en', enUrl], ['hi', hiUrl], ['x-default', enUrl]]]]) {
-    const block = blocks.find(b => b.includes('<loc>' + loc + '</loc>'));
+  for (const [loc, expected] of [
+    [enUrl, [['en', enUrl], ['hi', hiUrl], ['x-default', enUrl]]],
+    [hiUrl, [['en', enUrl], ['hi', hiUrl], ['x-default', enUrl]]],
+  ]) {
+    const block = blocks.find(item => item.includes('<loc>' + loc + '</loc>'));
     assert.ok(block, 'Missing sitemap URL: ' + loc);
-    for (const [lang, href] of expected) assert.ok(block.includes('hreflang="' + lang + '" href="' + href + '"'), 'Missing reciprocal ' + lang + ' alternate for ' + loc);
+    for (const [lang, href] of expected) {
+      assert.ok(
+        block.includes('hreflang="' + lang + '" href="' + href + '"'),
+        'Missing reciprocal ' + lang + ' alternate for ' + loc
+      );
+    }
   }
 }
+
 console.log('Validated reciprocal English/Hindi hreflang alternates for ' + pairs.length + ' URL pairs.');

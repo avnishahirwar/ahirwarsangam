@@ -22,7 +22,7 @@
 
 GitHub Pages was not used because the GitHub integration could validate the repository but could not create the Pages site (the Pages API returned `Resource not accessible by integration`). The GitHub workflow is now CI validation only; it no longer attempts a GitHub Pages deploy.
 
-## ## Domain and indexing
+## Domain and indexing
 - The production custom domains `https://ahirwarsangam.com/` and `https://www.ahirwarsangam.com/` are active in Cloudflare Pages (verified 25 December 2026).
 - `https://ahirwarsamaj.pages.dev` remains the Cloudflare Pages fallback hostname; do not treat a feature-branch preview as the production site.
 - The homepage currently uses `index,follow`; private account/admin pages remain `noindex,nofollow`. Keep canonical URLs pointed to `ahirwarsangam.com`.
@@ -42,6 +42,11 @@ Email confirmation should remain enabled. SMS OTP is not configured; use email/p
 The owner account and initial `admin` role were created and verified on 19 December 2026. Do not repeat the bootstrap INSERT or create another admin account. To check existing access after Auth URL settings are confirmed, sign in at `https://ahirwarsangam.com/auth.html?mode=login` and open `https://ahirwarsangam.com/admin.html`. Do not grant admin to any other account without explicit approval.
 
 The public repository does not contain service-role credentials. Never paste service-role keys or Razorpay secrets into browser code, GitHub, chat, or documentation.
+
+## Legal and grievance readiness
+- The Consumer Protection (E-Commerce) (Amendment) Rules, 2026 are notified to take effect on 1 January 2027. Counsel should confirm whether the Ahirwar Sangam service model falls within their scope before paid launch.
+- If applicable, the amended rules call for prominent display of the platform's legal name, principal geographic address, website details, customer-care contacts and grievance-officer contacts; complaint acknowledgement is due within 48 hours and resolution within one month.
+- Current legal pages contain contact information, but the final legal operator identity, grievance-officer designation/contact and policy review must be confirmed before payments or broader public onboarding.
 
 ## Payment gateway status
 - Checkout is disabled in the frontend (`paymentsEnabled: false`), and there are zero rows in `payment_orders` and `memberships`.

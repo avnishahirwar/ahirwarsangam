@@ -41,7 +41,10 @@ const publicPages = [
   'matrimony.html', 'hi/matrimony.html', 'directory.html', 'hi/directory.html',
   'events.html', 'hi/events.html', 'membership.html', 'hi/membership.html',
   'faq.html', 'hi/faq.html', 'contact.html', 'hi/contact.html',
-  'blog/index.html', 'hi/blog/index.html', 'ai-integrations.html',
+  'blog/index.html', 'hi/blog/index.html',
+  'blog/ahirwar-matrimonial-biodata-guide.html', 'hi/blog/ahirwar-matrimonial-biodata-guide.html',
+  'blog/online-matrimony-safety-guide.html', 'hi/blog/online-matrimony-safety-guide.html',
+  'blog/questions-before-a-match.html', 'hi/blog/questions-before-a-match.html', 'ai-integrations.html',
   'hi/ai-integrations.html', 'profiles/index.html', 'hi/profiles/index.html', 'privacy.html', 'hi/privacy.html',
   'terms.html', 'hi/terms.html', 'refund.html', 'hi/refund.html'
 ];

@@ -37,7 +37,8 @@ grant select (
 create or replace view public.public_member_profiles
 with (security_invoker = true) as
 select id, full_name, gender, age, marital_status, country, state_region,
-       city, district, education, occupation, about, photo_path, created_at
+       city, education, occupation, about, photo_path, created_at,
+       country_iso3, admin1_code, admin2_region, admin2_code, district
 from public.member_profiles
 where status = 'published' and visibility in ('members','public');
 

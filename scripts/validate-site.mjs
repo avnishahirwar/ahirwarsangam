@@ -41,7 +41,7 @@ const publicPages = [
   'events.html', 'hi/events.html', 'membership.html', 'hi/membership.html',
   'faq.html', 'hi/faq.html', 'contact.html', 'hi/contact.html',
   'blog/index.html', 'hi/blog/index.html', 'ai-integrations.html',
-  'hi/ai-integrations.html', 'privacy.html', 'hi/privacy.html',
+  'hi/ai-integrations.html', 'profiles/index.html', 'hi/profiles/index.html', 'privacy.html', 'hi/privacy.html',
   'terms.html', 'hi/terms.html', 'refund.html', 'hi/refund.html'
 ];
 for (const rel of publicPages) {

@@ -32,7 +32,7 @@ See `docs/SETUP.md`, `docs/RAZORPAY_SETUP.md` and `docs/ADMIN_SETUP.md`.
 The bilingual Admin console includes moderation, community publishing, contact requests, plan management, read-only memberships/payments, limited legacy data, staff roles, member account directory and website-page links. Admin-only operations are protected by Supabase RLS; the member-account directory uses the JWT-verified `admin-user-directory` Edge Function.
 
 ## Important
-Sample profile cards are design placeholders, not real members. No user data is seeded. Do not publish any matrimonial profile or photograph without informed consent. Never commit service-role keys, passwords, Razorpay secrets or other credentials.
+Sample profile cards are design placeholders, not real members. The backend currently contains 1 Auth account, 1 legacy profile row and 2 member-profile rows; these have not been verified as consented public member listings. The public community directory, event and story tables currently contain zero rows. Do not publish any matrimonial profile or photograph without informed consent. Never commit service-role keys, passwords, Razorpay secrets or other credentials.
 
 ## Real-person photography and consent
 - Use genuine photographs of real Ahirwar Samaj members/community participants only when the people depicted have given informed, documented permission for this website and the specific intended use.

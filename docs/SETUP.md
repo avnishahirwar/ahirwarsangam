@@ -3,7 +3,9 @@
 ## Current architecture
 - Static bilingual website: English primary, Hindi secondary.
 - Hosting: Cloudflare Pages Free, project `ahirwarsamaj`, repository-connected to `main`.
-- Preview URL: https://ahirwarsamaj.pages.dev
+- Production domain: https://ahirwarsangam.com/ (also https://www.ahirwarsangam.com/).
+- Cloudflare Pages fallback hostname: https://ahirwarsamaj.pages.dev.
+- Both custom domains were verified active in Cloudflare on 25 December 2026. The Pages project keeps the legacy project name `ahirwarsamaj`; do not buy another domain or change DNS to match that label.
 - Existing Supabase project: `ahirwar-matrimony` (Free organization, restored and ACTIVE_HEALTHY).
 - Additive database migrations preserve the legacy `profiles`, `favorites`, and `subscriptions` tables.
 - Supabase Auth, RLS-protected family/self profiles, member-only search, contact requests, moderation, events, directory, reports and membership ledgers.
@@ -12,9 +14,9 @@
 
 ## Cloudflare Pages deployment
 1. The Cloudflare Pages project already exists: `ahirwarsamaj`.
-2. It is connected to GitHub repository `avnishahirwar/ahirwarsamaj`, production branch `main`.
+2. It is connected to the GitHub repository `avnishahirwar/ahirwarsangam` (the project name `ahirwarsamaj` is a legacy Cloudflare label), production branch `main`.
 3. Every push to `main` triggers a Cloudflare production deployment.
-4. Preview/production address: https://ahirwarsamaj.pages.dev
+4. Production address: https://ahirwarsangam.com/ (www alias also active); fallback Pages address: https://ahirwarsamaj.pages.dev.
 5. Project is configured as a static site (build command `exit 0`, output directory `.`); no build service or paid plan was selected.
 6. Verify deployment state in Cloudflare Dashboard → Workers & Pages → ahirwarsamaj → Deployments.
 
@@ -50,7 +52,7 @@ The public repository does not contain service-role credentials. Never paste ser
 Read `docs/RAZORPAY_SETUP.md`. Payment is not live. The deployed checkout functions require authenticated users plus server-side Razorpay credentials and Supabase service credentials. The frontend is explicitly disabled; no order can be created until secrets and the payment flag are deliberately configured. Only configure them in the provider's secure Edge Function secret store. Complete merchant KYC, test mode, refund terms, support details, and owner review before live mode.
 
 ## Security notes
-- Latest Supabase checks on 2026-12-19 returned no critical findings. Warning-level checks still report leaked-password protection disabled and 11 multiple-permissive-policy combinations across community, contact, membership, profile and staff tables. These are not evidence of anonymous profile exposure; retain the current RLS predicates and review any policy consolidation with regression tests.
+- Supabase advisor checks re-run on 25 December 2026: no health findings; the security advisor reports leaked-password protection disabled. The performance advisor reports 6 foreign-key indexes missing, 11 multiple-permissive-policy combinations and 19 indexes currently unused. The unused-index warnings are not a reason to drop indexes on an empty/new workload. Do not consolidate RLS policies or alter grants without targeted regression tests.
 - Enable leaked-password protection in Supabase Dashboard → Authentication → Password Security before public launch.
 - Matrimonial profile search is authenticated-only.
 - Exact date of birth, account owner IDs and payment secrets are not exposed in the public profile view.

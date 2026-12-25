@@ -46,7 +46,7 @@ The public repository does not contain service-role credentials. Never paste ser
 ## Legal and grievance readiness
 - The Consumer Protection (E-Commerce) (Amendment) Rules, 2026 are notified to take effect on 1 January 2027. Counsel should confirm whether the Ahirwar Sangam service model falls within their scope before paid launch.
 - If applicable, the amended rules call for prominent display of the platform's legal name, principal geographic address, website details, customer-care contacts and grievance-officer contacts; complaint acknowledgement is due within 48 hours and resolution within one month.
-- Current legal pages contain contact information, but the final legal operator identity, grievance-officer designation/contact and policy review must be confirmed before payments or broader public onboarding.
+- Current legal pages list an email contact only; a public customer-care/support phone number is not present. The operator's legal identity/principal address, named grievance-officer designation and contact details (including a working phone/mobile number), and legal-policy review must be confirmed before payments or broader public onboarding.
 
 ## Payment gateway status
 - Checkout is disabled in the frontend (`paymentsEnabled: false`), and there are zero rows in `payment_orders` and `memberships`.

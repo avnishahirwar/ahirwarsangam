@@ -2,10 +2,14 @@
 
 Global Ahirwar Samaj Matrimony & Community Platform — English primary, Hindi secondary.
 
-## Live preview
-**Cloudflare Pages:** https://ahirwarsamaj.pages.dev
-
-The Cloudflare Pages project `ahirwarsamaj` is connected to this repository's `main` branch. Pushes to `main` trigger production deployments. The custom domain `ahirwarsamaj.com` is not yet attached to this Pages project; verify ownership at the registrar before purchasing it again or changing DNS.
+## Live production site
+- Primary domain: https://ahirwarsangam.com/
+- WWW domain: https://www.ahirwarsangam.com/
+- Cloudflare Pages hostname: https://ahirwarsamaj.pages.dev
+- Cloudflare Pages project label: `ahirwarsamaj` (legacy project name); production branch: `main`.
+- Both custom domains were verified as active in Cloudflare on 25 December 2026. Do not purchase another domain or change DNS merely to match the legacy Pages project label.
+- Git repository: `avnishahirwar/ahirwarsangam`. Production is served from `main`; a feature-branch CI pass does not mean production has been updated.
+- Latest production deployment verified in Cloudflare: 19 December 2026, commit `0891582f7490a3c16674dee1b2f7d0c248993bf5`. Re-check the production deployment after every future merge.
 
 ## Website pages
 - English: `index.html`
@@ -38,6 +42,6 @@ Sample profile cards are design placeholders, not real members. No user data is 
 - Optimise approved images for fast delivery (responsive dimensions, modern formats, compression) and provide accurate, non-identifying alt text where appropriate.
 
 ## Project separation and preservation rules
-- This website is a standalone project in `avnishahirwar/ahirwarsamaj`. Keep its source code, data, Supabase project, storage, domains, analytics and deployments separate from Friendly Calculator (`https://friendlycalculator.in`). Never merge, copy across, or point the two projects at one another's data or infrastructure.
+- This website is a standalone project in `avnishahirwar/ahirwarsangam`. Keep its source code, data, Supabase project, storage, domains, analytics and deployments separate from Friendly Calculator (`https://friendlycalculator.in`). Never merge, copy across, or point the two projects at one another's data or infrastructure.
 - Preserve existing pages, content and features. Do not delete, disable, overwrite or reorganise existing functionality without the owner's explicit approval; first explain the benefits and trade-offs.
 - Keep hosting and backend on free tiers. The user-authorised spend is the domain purchase only; do not enable paid products, subscriptions or add-ons without explicit approval.

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 
 const files = [
   'supabase/migrations/20261225165248_add_missing_foreign_key_lookup_indexes.sql',
+  'supabase/migrations/20261225165322_add_remaining_auth_user_fk_indexes.sql',
   'supabase/migrations/20261225170001_add_remaining_auth_user_fk_indexes.sql',
 ];
 
@@ -32,4 +33,4 @@ for (const file of files) {
   }
 }
 
-console.log('Validated both recorded Supabase migration versions: six additive indexes each; no destructive statements.');
+console.log('Validated all three Supabase migration records: six additive indexes each; no destructive statements.');

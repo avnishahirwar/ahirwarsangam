@@ -39,4 +39,16 @@
   <url><loc>https://ahirwarsangam.com/hi/terms.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://ahirwarsangam.com/refund.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://ahirwarsangam.com/hi/refund.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url>
+    <loc>https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html"/>
+  </url>
+  <url>
+    <loc>https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html"/>
+  </url>
 </urlset>

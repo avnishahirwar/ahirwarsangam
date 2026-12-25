@@ -99,6 +99,27 @@ for (const slug of canonicalRouteSlugs) {
 }
 
 
+// Homepage copy must reflect the limited public directories that are already live.
+const homeEnglish = fs.readFileSync(path.resolve(root, 'index.html'), 'utf8');
+const homeHindi = fs.readFileSync(path.resolve(root, 'hi/index.html'), 'utf8');
+if (homeEnglish.includes('Real member profiles will only appear after the platform launches.')) {
+  errors.push('index.html: stale launch-status text contradicts live public profile directories');
+}
+if (homeEnglish.includes('No member data is displayed on this preview.')) {
+  errors.push('index.html: stale preview disclaimer contradicts live public profile directories');
+}
+if (!homeEnglish.includes('eight limited listings based on 2023 source biodata') ||
+    !homeEnglish.includes('href="profiles/"') ||
+    !homeEnglish.includes('href="hi/profiles/"')) {
+  errors.push('index.html: English homepage must explain and link to the eight limited public profile listings');
+}
+if (!homeHindi.includes('फोटो सहित आठ सीमित सार्वजनिक विवाह परिचय उपलब्ध हैं') ||
+    !homeHindi.includes('2023 के स्रोत बायोडाटा') ||
+    !homeHindi.includes('href="profiles/"')) {
+  errors.push('hi/index.html: Hindi homepage must explain and link to the limited 2023 public profile listings');
+}
+
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

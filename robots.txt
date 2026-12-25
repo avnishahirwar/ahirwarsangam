@@ -1,5 +1,14 @@
 User-agent: *
 Allow: /
+# Let crawlers read page-level noindex directives on account/admin utility routes.
+Allow: /auth.html
+Allow: /dashboard.html
+Allow: /admin.html
+Allow: /search.html
+Allow: /hi/auth.html
+Allow: /hi/dashboard.html
+Allow: /hi/admin.html
+Allow: /hi/search.html
 Disallow: /auth.html
 Disallow: /dashboard.html
 Disallow: /admin.html

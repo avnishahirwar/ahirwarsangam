@@ -55,6 +55,16 @@ for (const rel of ['auth.html', 'hi/auth.html', 'dashboard.html', 'hi/dashboard.
 }
 const robots = fs.readFileSync(path.resolve(root, 'robots.txt'), 'utf8');
 if (!robots.includes('Sitemap: https://ahirwarsangam.com/sitemap.xml')) errors.push('robots.txt: sitemap must use ahirwarsangam.com');
+const privateNoindexRoutes = [
+  'auth.html', 'dashboard.html', 'admin.html', 'search.html',
+  'hi/auth.html', 'hi/dashboard.html', 'hi/admin.html', 'hi/search.html'
+];
+const robotsLines = robots.split('\n').map(line => line.trim());
+for (const route of privateNoindexRoutes) {
+  if (!robotsLines.includes('Allow: /' + route)) {
+    errors.push('robots.txt: allow crawling so Google can read noindex for /' + route);
+  }
+}
 
 
 // Sitemap must contain only official-domain URLs and remain valid XML.
@@ -65,6 +75,11 @@ const sitemapUrls = sitemap.split('<loc>').slice(1).map(part => part.split('</lo
 if (sitemapUrls.length === 0) errors.push('sitemap.xml: no URLs found');
 for (const url of sitemapUrls) {
   if (!url.startsWith('https://ahirwarsangam.com/')) errors.push('sitemap.xml: non-canonical URL ' + url);
+}
+for (const route of privateNoindexRoutes) {
+  if (sitemapUrls.includes('https://ahirwarsangam.com/' + route)) {
+    errors.push('sitemap.xml: private noindex route must not be submitted: /' + route);
+  }
 }
 if (new Set(sitemapUrls).size !== sitemapUrls.length) errors.push('sitemap.xml: duplicate URLs found');
 

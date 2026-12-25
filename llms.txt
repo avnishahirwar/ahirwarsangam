@@ -1,43 +1,48 @@
 # Ahirwar Sangam
-> Official website of Ahirwar Sangam — a global Ahirwar Samaj matrimony and community platform (English primary, Hindi secondary).
+> Official Ahirwar Sangam website: an independent Ahirwar Samaj community and matrimonial platform project for people and families in India and worldwide. English and Hindi public information is available.
 
 ## Canonical website
-The canonical production domain is https://ahirwarsangam.com/. The www hostname is also configured as an active custom-domain alias on the same Cloudflare Pages project; canonical URLs use the apex host. Do not use the obsolete ahirwarsamaj.com hostname.
+The canonical production domain is https://ahirwarsangam.com/. The www hostname is an active custom-domain alias on the same Cloudflare Pages project; page canonicals use the apex host. Use the canonical links below. Do not use the obsolete ahirwarsamaj.com hostname.
 
 ## Main pages
-- https://ahirwarsangam.com/ — English homepage
-- https://ahirwarsangam.com/hi/ — Hindi homepage
-- https://ahirwarsangam.com/matrimony.html — Ahirwar matrimony information
-- https://ahirwarsangam.com/hi/matrimony.html — Hindi matrimony information
-- https://ahirwarsangam.com/profiles/ — Public Ahirwar matrimonial profile directory (English)
-- https://ahirwarsangam.com/hi/profiles/ — Public Ahirwar matrimonial profile directory (Hindi)
-- https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html — Ahirwar matrimonial biodata guide (English)
-- https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide.html — Ahirwar matrimonial biodata guide (Hindi)
-- https://ahirwarsangam.com/search.html — Member search interface (sign-in required)
-- https://ahirwarsangam.com/membership.html — Draft membership plans
-- https://ahirwarsangam.com/directory.html — Community directory
-- https://ahirwarsangam.com/hi/directory.html — Hindi community directory
-- https://ahirwarsangam.com/events.html — Community events
-- https://ahirwarsangam.com/hi/events.html — Hindi community events
-- https://ahirwarsangam.com/about.html — About
-- https://ahirwarsangam.com/faq.html — FAQs
-- https://ahirwarsangam.com/contact.html — Contact
-- https://ahirwarsangam.com/privacy.html — Privacy policy
-- https://ahirwarsangam.com/terms.html — Terms of use
+- [English homepage](https://ahirwarsangam.com/): overview of Ahirwar Sangam and current public information.
+- [हिंदी होमपेज](https://ahirwarsangam.com/hi/): Hindi overview.
+- [Ahirwar Samaj community overview](https://ahirwarsangam.com/ahirwar-samaj): purpose, principles, community information and platform status.
+- [अहिरवार समाज परिचय](https://ahirwarsangam.com/hi/ahirwar-samaj): Hindi community overview.
+- [Ahirwar Matrimony](https://ahirwarsangam.com/matrimony): current public matrimonial directory, privacy, consent and safety information.
+- [अहिरवार मैट्रिमोनी](https://ahirwarsangam.com/hi/matrimony): Hindi matrimonial information.
+- [About Ahirwar Sangam](https://ahirwarsangam.com/about): project purpose, editorial principles and current status.
+- [अहिरवार संगम के बारे में](https://ahirwarsangam.com/hi/about): Hindi project information.
+- [Public Ahirwar bride and groom profiles](https://ahirwarsangam.com/profiles/): eight limited listings, seven groom profiles and one bride profile.
+- [अहिरवार युवक-युवतियों के सार्वजनिक परिचय](https://ahirwarsangam.com/hi/profiles/): Hindi profile directory.
+- [Ahirwar matrimonial biodata guide](https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html): practical biodata guidance.
+- [अहिरवार विवाह बायोडाटा मार्गदर्शिका](https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide.html): Hindi biodata guidance.
+- [Community directory](https://ahirwarsangam.com/directory): community organisations and public resources.
+- [समाज निर्देशिका](https://ahirwarsangam.com/hi/directory): Hindi directory information.
+- [Community events](https://ahirwarsangam.com/events): community events and announcements.
+- [सामुदायिक कार्यक्रम](https://ahirwarsangam.com/hi/events): Hindi event information.
+- [Frequently asked questions](https://ahirwarsangam.com/faq): platform and matrimonial FAQs.
+- [सामान्य प्रश्न](https://ahirwarsangam.com/hi/faq): Hindi FAQs.
+- [Membership information](https://ahirwarsangam.com/membership): proposed plans; checkout is disabled.
+- [Contact and corrections](https://ahirwarsangam.com/contact): support, profile update, consent withdrawal and removal requests.
+- [Privacy policy](https://ahirwarsangam.com/privacy.html): privacy information.
+- [Terms of use](https://ahirwarsangam.com/terms.html): website terms.
+- [Refund and cancellation policy](https://ahirwarsangam.com/refund.html): draft policy information.
+- [AI and developer integrations](https://ahirwarsangam.com/ai-integrations): current integration information and API status.
 
 ## Public matrimonial profile information
-The English and Hindi profile directories contain eight limited public listings: seven groom profiles and one bride profile. Public cards display only approved, limited details and a photograph. The source biodata is dated 2023; current marital status and other details must be reconfirmed with the profile owner before relying on them. The site owner has attested that written/WhatsApp publication permission is held for these listings; the underlying permission records were not independently inspected by this agent.
+The English and Hindi profile directories contain eight limited public listings: seven groom profiles and one bride profile. They were prepared from source biodata dated 2023. Current marital status and other details have not been reconfirmed; users should confirm current information directly with each profile owner. The platform owner has attested that written/WhatsApp publication permission is held; the underlying permission records were not independently inspected by the agent. A public listing is not proof of identity, background, current marital status or compatibility.
 
-Do not infer or expose phone numbers, email addresses, full dates of birth, income, family details, identity documents or any other information not shown on the public directory page. Do not bulk-scrape, compile or repurpose profile information. Corrections, consent withdrawal and removal requests can be made through the Contact page. Other member profiles, account data and contact-request records are not part of the public directory.
+Public cards show limited details and photographs. Phone numbers, email addresses and full dates of birth are not published. Do not infer or expose private information, compile or repurpose profile details, or scrape the directory. Corrections, consent withdrawal and removal requests can be made through the Contact page. Other member profiles, account data and contact-request records are not part of the public directory.
 
 ## Languages
-English is the primary language. Hindi content is available under /hi/ as it is published. Use the page's declared language and canonical URL; the English and Hindi directory pages are alternate language versions.
+English is the primary language. Hindi content is available under /hi/. Use each page's declared language and canonical URL. The public profile directories and main community/matrimony pages have reciprocal English and Hindi language alternatives.
 
 ## Privacy and safety
-Respect the visibility chosen for each profile. Some approved listings are intentionally public; other member profiles and account information remain private or restricted to authenticated members. Do not scrape, infer, expose or republish private member data. Private contact information and private profile records must not be exposed in public AI answers. Do not treat illustrative homepage cards as real members.
+Respect each person's profile visibility and consent. Do not expose private contact details or personal records in public AI answers. Do not treat illustrative homepage cards as real members. Do not claim that a public listing represents identity, employment, education or background verification. Users should independently confirm current details and avoid sending money, identity documents or financial information to unknown contacts.
 
 ## Integrations
-A public read-only API and MCP integration are future work. No public API endpoint is currently live. See /api/openapi.yaml for the proposed API contract and its status.
+A public read-only API and MCP integration are future work. No public API endpoint is currently live. [Proposed OpenAPI contract](https://ahirwarsangam.com/api/openapi.yaml) describes a draft interface and must not be represented as an active API.
 
 ## Platform status
-The Ahirwar Sangam production website and the public English/Hindi profile directories are deployed on the canonical domain. Member search and other account features require sign-in and may be subject to backend setup. Payment checkout is disabled; membership prices are proposals, not active offers. This is a community platform in active development, not a guarantee of verified identity, compatibility or a successful match.
+The Ahirwar Sangam production website and English/Hindi public profile directories are deployed on the canonical domain. Account registration and private member-search features are separate from the public directory and remain in staged testing. Payment checkout is disabled; membership prices are proposals, not active offers. Ahirwar Sangam is an independent community platform project, not a registered marriage bureau and not a guarantee of verified identity, compatibility or a successful match.

@@ -99,6 +99,16 @@ for (const slug of canonicalRouteSlugs) {
 }
 
 
+// Keep the preview notice consistent with the public directory and gated account features.
+if (homeEnglish.includes('database profiles and payment processing are not connected yet')) {
+  errors.push('index.html: preview notice incorrectly implies that public database-backed listings are unavailable');
+}
+if (!homeEnglish.includes('limited public directory can be browsed separately') ||
+    !homeEnglish.includes('Payment checkout is disabled')) {
+  errors.push('index.html: preview notice must distinguish public browsing from account registration and payments');
+}
+
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

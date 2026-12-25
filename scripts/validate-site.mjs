@@ -75,6 +75,21 @@ const sitemap = fs.readFileSync(path.resolve(root, 'sitemap.xml'), 'utf8');
 if (sitemap.includes('ahirwarsamaj.com')) errors.push('sitemap.xml: legacy domain reference found');
 if (!sitemap.includes('<urlset') || !sitemap.includes('</urlset>')) errors.push('sitemap.xml: invalid urlset wrapper');
 const sitemapUrls = sitemap.split('<loc>').slice(1).map(part => part.split('</loc>')[0]).filter(Boolean);
+
+// Keep every published bilingual editorial guide discoverable from both the sitemap and llms.txt.
+const llms = fs.readFileSync(path.resolve(root, 'llms.txt'), 'utf8');
+const editorialGuideUrls = [
+  'https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html',
+  'https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide.html',
+  'https://ahirwarsangam.com/blog/online-matrimony-safety-guide',
+  'https://ahirwarsangam.com/hi/blog/online-matrimony-safety-guide',
+  'https://ahirwarsangam.com/blog/questions-before-a-match',
+  'https://ahirwarsangam.com/hi/blog/questions-before-a-match'
+];
+for (const url of editorialGuideUrls) {
+  if (!sitemapUrls.includes(url)) errors.push('sitemap.xml: editorial guide missing ' + url);
+  if (!llms.includes('(' + url + ')')) errors.push('llms.txt: editorial guide missing ' + url);
+}
 if (sitemapUrls.length === 0) errors.push('sitemap.xml: no URLs found');
 for (const url of sitemapUrls) {
   if (!url.startsWith('https://ahirwarsangam.com/')) errors.push('sitemap.xml: non-canonical URL ' + url);

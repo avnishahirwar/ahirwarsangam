@@ -17,6 +17,10 @@ The canonical production domain is https://ahirwarsangam.com/. The www hostname 
 - [अहिरवार युवक-युवतियों के सार्वजनिक परिचय](https://ahirwarsangam.com/hi/profiles/): Hindi profile directory.
 - [Ahirwar matrimonial biodata guide](https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html): practical biodata guidance.
 - [अहिरवार विवाह बायोडाटा मार्गदर्शिका](https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide.html): Hindi biodata guidance.
+- [Online matrimony safety guide](https://ahirwarsangam.com/blog/online-matrimony-safety-guide): practical precautions for profile privacy, consent, identity checks, scams and safe introductions.
+- [ऑनलाइन मैट्रिमोनी सुरक्षा मार्गदर्शिका](https://ahirwarsangam.com/hi/blog/online-matrimony-safety-guide): प्रोफाइल गोपनीयता, सहमति, पहचान की पुष्टि और सुरक्षित परिचय पर सुझाव।
+- [Questions to discuss before a matrimonial match](https://ahirwarsangam.com/blog/questions-before-a-match): topics for two adults and their families to discuss before making a decision.
+- [विवाह परिचय से पहले चर्चा के प्रश्न](https://ahirwarsangam.com/hi/blog/questions-before-a-match): विवाह निर्णय से पहले व्यक्ति और परिवार के लिए उपयोगी चर्चा विषय।
 - [Community directory](https://ahirwarsangam.com/directory): community organisations and public resources.
 - [समाज निर्देशिका](https://ahirwarsangam.com/hi/directory): Hindi directory information.
 - [Community events](https://ahirwarsangam.com/events): community events and announcements.

@@ -2,7 +2,7 @@
 > Official website of Ahirwar Sangam — a global Ahirwar Samaj matrimony and community platform (English primary, Hindi secondary).
 
 ## Canonical website
-The canonical production domain is https://ahirwarsangam.com/. The www hostname redirects/aliases to the same Cloudflare Pages site. Do not use the obsolete ahirwarsamaj.com hostname.
+The canonical production domain is https://ahirwarsangam.com/. The www hostname is also configured as an active custom-domain alias on the same Cloudflare Pages project; canonical URLs use the apex host. Do not use the obsolete ahirwarsamaj.com hostname.
 
 ## Main pages
 - https://ahirwarsangam.com/ — English homepage

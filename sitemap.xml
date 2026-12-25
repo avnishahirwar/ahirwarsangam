@@ -2,37 +2,37 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://ahirwarsangam.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
     <url>
-    <loc>https://ahirwarsangam.com/ahirwar-samaj.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ahirwarsangam.com/ahirwar-samaj.html"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://ahirwarsangam.com/hi/ahirwar-samaj.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahirwarsangam.com/ahirwar-samaj.html"/>
+    <loc>https://ahirwarsangam.com/ahirwar-samaj</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahirwarsangam.com/ahirwar-samaj"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ahirwarsangam.com/hi/ahirwar-samaj"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahirwarsangam.com/ahirwar-samaj"/>
   </url>
   <url>
-    <loc>https://ahirwarsangam.com/hi/ahirwar-samaj.html</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ahirwarsangam.com/ahirwar-samaj.html"/>
-    <xhtml:link rel="alternate" hreflang="hi" href="https://ahirwarsangam.com/hi/ahirwar-samaj.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahirwarsangam.com/ahirwar-samaj.html"/>
+    <loc>https://ahirwarsangam.com/hi/ahirwar-samaj</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahirwarsangam.com/ahirwar-samaj"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://ahirwarsangam.com/hi/ahirwar-samaj"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahirwarsangam.com/ahirwar-samaj"/>
   </url>
   <url><loc>https://ahirwarsangam.com/hi/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ahirwarsangam.com/matrimony.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ahirwarsangam.com/hi/matrimony.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://ahirwarsangam.com/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ahirwarsangam.com/hi/about.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ahirwarsangam.com/directory.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ahirwarsangam.com/hi/directory.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ahirwarsangam.com/events.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ahirwarsangam.com/hi/events.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ahirwarsangam.com/membership.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ahirwarsangam.com/hi/membership.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ahirwarsangam.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ahirwarsangam.com/hi/faq.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://ahirwarsangam.com/contact.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://ahirwarsangam.com/hi/contact.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ahirwarsangam.com/matrimony</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ahirwarsangam.com/hi/matrimony</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://ahirwarsangam.com/about</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahirwarsangam.com/hi/about</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ahirwarsangam.com/directory</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahirwarsangam.com/hi/directory</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ahirwarsangam.com/events</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ahirwarsangam.com/hi/events</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ahirwarsangam.com/membership</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ahirwarsangam.com/hi/membership</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ahirwarsangam.com/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ahirwarsangam.com/hi/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://ahirwarsangam.com/contact</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://ahirwarsangam.com/hi/contact</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
   <url><loc>https://ahirwarsangam.com/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ahirwarsangam.com/hi/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://ahirwarsangam.com/ai-integrations.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ahirwarsangam.com/ai-integrations</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ahirwarsangam.com/llms.txt</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://ahirwarsangam.com/hi/ai-integrations.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://ahirwarsangam.com/hi/ai-integrations</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://ahirwarsangam.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://ahirwarsangam.com/hi/privacy.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
   <url><loc>https://ahirwarsangam.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>

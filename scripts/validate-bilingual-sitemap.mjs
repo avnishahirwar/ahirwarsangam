@@ -19,6 +19,8 @@ const pairs = [
   ['/terms.html', '/hi/terms.html'],
   ['/refund.html', '/hi/refund.html'],
   ['/profiles/', '/hi/profiles/'],
+  ['/blog/online-matrimony-safety-guide', '/hi/blog/online-matrimony-safety-guide'],
+  ['/blog/questions-before-a-match', '/hi/blog/questions-before-a-match'],
 ];
 
 const blocks = xml.split(/(?=<url>)/).filter(block => block.startsWith('<url>'));

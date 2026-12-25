@@ -5,8 +5,7 @@ alter table public.member_profiles
   add column if not exists consent_source text;
 
 create unique index if not exists member_profiles_source_reference_uidx
-  on public.member_profiles(source_reference)
-  where source_reference is not null;
+  on public.member_profiles(source_reference);
 
 alter table public.member_profiles
   drop constraint if exists member_profiles_visibility_check;
@@ -38,7 +37,7 @@ grant select (
 create or replace view public.public_member_profiles
 with (security_invoker = true) as
 select id, full_name, gender, age, marital_status, country, state_region,
-       city, education, occupation, about, photo_path, created_at
+       city, district, education, occupation, about, photo_path, created_at
 from public.member_profiles
 where status = 'published' and visibility in ('members','public');
 

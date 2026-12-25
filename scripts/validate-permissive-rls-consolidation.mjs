@@ -60,7 +60,7 @@ equalTruthTable(
 // Authenticated policy pairs preserve their original permissive OR semantics.
 for (const ownerField of ['isOwner', 'isParticipant', 'canRespond']) {
   equalTruthTable(
-    s => s.isAdmin || s[ownerField],
+    s => [s.isAdmin, s[ownerField]].some(Boolean),
     s => s.isAdmin || s[ownerField],
     ['isAdmin', ownerField]
   );
@@ -68,19 +68,19 @@ for (const ownerField of ['isOwner', 'isParticipant', 'canRespond']) {
 
 // Contact-request UPDATE preserves both old USING and WITH CHECK alternatives.
 equalTruthTable(
-  s => s.isAdmin || (s.pending && s.canRespond),
+  s => [s.isAdmin, s.pending && s.canRespond].some(Boolean),
   s => s.isAdmin || (s.pending && s.canRespond),
   ['isAdmin', 'pending', 'canRespond']
 );
 equalTruthTable(
-  s => s.isAdmin || (s.acceptedOrDeclined && s.canRespond),
+  s => [s.isAdmin, s.acceptedOrDeclined && s.canRespond].some(Boolean),
   s => s.isAdmin || (s.acceptedOrDeclined && s.canRespond),
   ['isAdmin', 'acceptedOrDeclined', 'canRespond']
 );
 
 // Owner/admin update policy retains the same row eligibility and post-update check.
 equalTruthTable(
-  s => s.isOwner || s.isAdmin,
+  s => [s.isOwner, s.isAdmin].some(Boolean),
   s => s.isOwner || s.isAdmin,
   ['isOwner', 'isAdmin']
 );

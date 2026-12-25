@@ -28,7 +28,8 @@ for (const file of htmlFiles) {
     const clean = decodeURIComponent(ref.split('?')[0]);
     // Root-relative paths resolve from the deployed site root, not the runner's filesystem root.
     const target = ref.startsWith('/') ? path.resolve(root, '.' + clean) : path.resolve(path.dirname(file), clean);
-    const candidates = [target, path.join(target, 'index.html')];
+    // Cloudflare Pages serves extensionless routes from the matching .html source file.
+    const candidates = [target, path.join(target, 'index.html'), target + '.html'];
     if (!candidates.some(candidate => candidate.startsWith(root + path.sep) && fs.existsSync(candidate))) {
       errors.push(rel + ': missing local asset/link ' + ref);
     }

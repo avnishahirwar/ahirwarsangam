@@ -59,7 +59,7 @@ const privateNoindexRoutes = [
   'auth.html', 'dashboard.html', 'admin.html', 'search.html',
   'hi/auth.html', 'hi/dashboard.html', 'hi/admin.html', 'hi/search.html'
 ];
-const robotsLines = robots.split(/\\r?\\n/).map(line => line.trim());
+const robotsLines = robots.split('\n').map(line => line.trim());
 for (const route of privateNoindexRoutes) {
   if (!robotsLines.includes('Allow: /' + route)) {
     errors.push('robots.txt: allow crawling so Google can read noindex for /' + route);

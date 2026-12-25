@@ -67,6 +67,37 @@ for (const url of sitemapUrls) {
 }
 if (new Set(sitemapUrls).size !== sitemapUrls.length) errors.push('sitemap.xml: duplicate URLs found');
 
+const canonicalRouteSlugs = ["ahirwar-samaj","matrimony","about","directory","events","membership","faq","contact","ai-integrations"];
+for (const slug of canonicalRouteSlugs) {
+  const englishUrl = 'https://ahirwarsangam.com/' + slug;
+  const hindiUrl = 'https://ahirwarsangam.com/hi/' + slug;
+  const expectedAlternates = [
+    '<link rel="alternate" hreflang="en" href="' + englishUrl + '">',
+    '<link rel="alternate" hreflang="hi" href="' + hindiUrl + '">',
+    '<link rel="alternate" hreflang="x-default" href="' + englishUrl + '">'
+  ];
+  const pages = [
+    { file: slug + '.html', canonical: englishUrl },
+    { file: 'hi/' + slug + '.html', canonical: hindiUrl }
+  ];
+  for (const page of pages) {
+    const source = fs.readFileSync(path.resolve(root, page.file), 'utf8');
+    if (!source.includes('<link rel="canonical" href="' + page.canonical + '">')) {
+      errors.push(page.file + ': canonical must use the final extensionless URL');
+    }
+    for (const alternate of expectedAlternates) {
+      if (!source.includes(alternate)) errors.push(page.file + ': missing reciprocal hreflang ' + alternate);
+    }
+  }
+  for (const legacyUrl of [englishUrl + '.html', hindiUrl + '.html']) {
+    if (sitemapUrls.includes(legacyUrl)) errors.push('sitemap.xml: redirected .html URL listed: ' + legacyUrl);
+  }
+  if (!sitemapUrls.includes(englishUrl) || !sitemapUrls.includes(hindiUrl)) {
+    errors.push('sitemap.xml: canonical language URL missing for ' + slug);
+  }
+}
+
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);

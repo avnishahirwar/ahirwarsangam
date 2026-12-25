@@ -1,9 +1,11 @@
-# Ahirwar Samaj — Free Preview & Backend Setup
+# Ahirwar Sangam — Production & Backend Setup
 
 ## Current architecture
 - Static bilingual website: English primary, Hindi secondary.
 - Hosting: Cloudflare Pages Free, project `ahirwarsamaj`, repository-connected to `main`.
-- Preview URL: https://ahirwarsamaj.pages.dev
+- Production domain: https://ahirwarsangam.com/ (also https://www.ahirwarsangam.com/).
+- Cloudflare Pages fallback hostname: https://ahirwarsamaj.pages.dev.
+- Both custom domains were verified active in Cloudflare on 25 December 2026. The Pages project keeps the legacy project name `ahirwarsamaj`; do not buy another domain or change DNS to match that label.
 - Existing Supabase project: `ahirwar-matrimony` (Free organization, restored and ACTIVE_HEALTHY).
 - Additive database migrations preserve the legacy `profiles`, `favorites`, and `subscriptions` tables.
 - Supabase Auth, RLS-protected family/self profiles, member-only search, contact requests, moderation, events, directory, reports and membership ledgers.
@@ -12,45 +14,51 @@
 
 ## Cloudflare Pages deployment
 1. The Cloudflare Pages project already exists: `ahirwarsamaj`.
-2. It is connected to GitHub repository `avnishahirwar/ahirwarsamaj`, production branch `main`.
+2. It is connected to the GitHub repository `avnishahirwar/ahirwarsangam` (the project name `ahirwarsamaj` is a legacy Cloudflare label), production branch `main`.
 3. Every push to `main` triggers a Cloudflare production deployment.
-4. Preview/production address: https://ahirwarsamaj.pages.dev
+4. Production address: https://ahirwarsangam.com/ (www alias also active); fallback Pages address: https://ahirwarsamaj.pages.dev.
 5. Project is configured as a static site (build command `exit 0`, output directory `.`); no build service or paid plan was selected.
 6. Verify deployment state in Cloudflare Dashboard → Workers & Pages → ahirwarsamaj → Deployments.
 
 GitHub Pages was not used because the GitHub integration could validate the repository but could not create the Pages site (the Pages API returned `Resource not accessible by integration`). The GitHub workflow is now CI validation only; it no longer attempts a GitHub Pages deploy.
 
-## Temporary preview indexing
-- Public HTML pages include `noindex,nofollow` while using the temporary `pages.dev` host. This lets crawlers read the noindex directive without allowing the preview to be indexed.
-- `robots.txt` allows public pages to be crawled for noindex discovery and disallows private account/admin routes; it does not block the entire site.
-- Canonical metadata is reserved for the intended future domain. Do not submit the preview URL to Search Console.
-- After `ahirwarsamaj.com` is attached and verified, complete legal, consent, authentication and security launch checks first. Then review and remove temporary noindex directives, verify canonical URLs and sitemap, and only then submit the sitemap to Search Console. Check registrar ownership before purchasing the domain again.
+## Domain and indexing
+- The production custom domains `https://ahirwarsangam.com/` and `https://www.ahirwarsangam.com/` are active in Cloudflare Pages (verified 25 December 2026).
+- `https://ahirwarsamaj.pages.dev` remains the Cloudflare Pages fallback hostname; do not treat a feature-branch preview as the production site.
+- The homepage currently uses `index,follow`; private account/admin pages remain `noindex,nofollow`. Keep canonical URLs pointed to `ahirwarsangam.com`.
+- Before Search Console submission, validate every sitemap URL, canonical and hreflang pair on the live domain. Keep `robots.txt` accessible so crawlers can discover the sitemap and noindex instructions for private pages.
 
 ## Supabase Auth URLs
-In Supabase Dashboard → Authentication → URL Configuration:
-- Set Site URL to `https://ahirwarsamaj.pages.dev`.
-- Add Redirect URL `https://ahirwarsamaj.pages.dev/dashboard.html`.
-- Add Redirect URL `https://ahirwarsamaj.pages.dev/hi/dashboard.html`.
-- After the custom domain is purchased and verified, update Site URL and allowlist to the exact HTTPS domain and both dashboard routes.
+In Supabase Dashboard → Authentication → URL Configuration (manual dashboard action still needs verification):
+- Set Site URL to `https://ahirwarsangam.com`.
+- Add Redirect URL `https://ahirwarsangam.com/dashboard.html`.
+- Add Redirect URL `https://ahirwarsangam.com/hi/dashboard.html`.
+- Also allow the equivalent `www` routes: `https://www.ahirwarsangam.com/dashboard.html` and `https://www.ahirwarsangam.com/hi/dashboard.html`.
+- Keep email confirmation enabled. The current `auth.html` notice names these values, but the Auth Dashboard configuration and an end-to-end signup/sign-in/redirect test have not been verified. Do not call registration launch-ready until both are completed.
 
 Email confirmation should remain enabled. SMS OTP is not configured; use email/password until a free, secure SMS option is verified.
 
 ## Admin bootstrap
-1. Open https://ahirwarsamaj.pages.dev/auth.html and register your own account.
-2. Confirm the email and sign in once. This requires the Supabase Auth URL configuration above.
-3. In Supabase SQL Editor, look up your own Auth user ID:
-   `select id, email from auth.users where email = 'YOUR_ACCOUNT_EMAIL';`
-4. Insert only your own account as the initial admin:
-   `insert into public.user_roles(user_id, role) values ('YOUR_AUTH_USER_UUID','admin') on conflict (user_id) do update set role = excluded.role;`
-5. Visit `https://ahirwarsamaj.pages.dev/admin.html`. Do not assign admin to any unverified account.
+The owner account and initial `admin` role were created and verified on 19 December 2026. Do not repeat the bootstrap INSERT or create another admin account. To check existing access after Auth URL settings are confirmed, sign in at `https://ahirwarsangam.com/auth.html?mode=login` and open `https://ahirwarsangam.com/admin.html`. Do not grant admin to any other account without explicit approval.
 
 The public repository does not contain service-role credentials. Never paste service-role keys or Razorpay secrets into browser code, GitHub, chat, or documentation.
 
+## Legal and grievance readiness
+- The Consumer Protection (E-Commerce) (Amendment) Rules, 2026 are notified to take effect on 1 January 2027. Counsel should confirm whether the Ahirwar Sangam service model falls within their scope before paid launch.
+- If applicable, the amended rules call for prominent display of the platform's legal name, principal geographic address, website details, customer-care contacts and grievance-officer contacts; complaint acknowledgement is due within 48 hours and resolution within one month.
+- Current legal pages list an email contact only; a public customer-care/support phone number is not present. The operator's legal identity/principal address, named grievance-officer designation and contact details (including a working phone/mobile number), and legal-policy review must be confirmed before payments or broader public onboarding.
+
+## Payment gateway status
+- Checkout is disabled in the frontend (`paymentsEnabled: false`), and there are zero rows in `payment_orders` and `memberships`.
+- No Cashfree adapter or checkout integration is present in the GitHub repository. Cashfree merchant eligibility for this matrimony/community model is not yet confirmed; obtain written confirmation for the exact business model before building or enabling checkout.
+- Membership prices are proposals for fixed-term, one-time access; automatic recurring billing is not approved.
+- Do not add provider secrets, submit merchant KYC, switch payment flags, or activate live payments without written provider eligibility, final legal policies, test-mode verification and explicit owner launch approval.
+
 ## Razorpay
-Read `docs/RAZORPAY_SETUP.md`. Payment is not live. The deployed checkout functions require authenticated users plus server-side Razorpay credentials and Supabase service credentials. The frontend is explicitly disabled; no order can be created until secrets and the payment flag are deliberately configured. Only configure them in the provider's secure Edge Function secret store. Complete merchant KYC, test mode, refund terms, support details, and owner review before live mode.
+Read `docs/RAZORPAY_SETUP.md`. Razorpay checkout remains disabled. The deployed `create-razorpay-order` and `verify-razorpay-payment` functions require an authenticated user plus server-side credentials, which are not configured. Do not submit KYC for a matrimony business without written eligibility clearance from Razorpay.
 
 ## Security notes
-- Latest Supabase checks on 2026-12-19 returned no critical findings. Warning-level checks still report leaked-password protection disabled and 11 multiple-permissive-policy combinations across community, contact, membership, profile and staff tables. These are not evidence of anonymous profile exposure; retain the current RLS predicates and review any policy consolidation with regression tests.
+- Supabase advisor checks re-run on 25 December 2026: no health findings; the security advisor reports leaked-password protection disabled. The performance advisor reports 6 foreign-key indexes missing, 11 multiple-permissive-policy combinations and 19 indexes currently unused. The unused-index warnings are not a reason to drop indexes on an empty/new workload. Do not consolidate RLS policies or alter grants without targeted regression tests.
 - Enable leaked-password protection in Supabase Dashboard → Authentication → Password Security before public launch.
 - Matrimonial profile search is authenticated-only.
 - Exact date of birth, account owner IDs and payment secrets are not exposed in the public profile view.
@@ -69,7 +77,7 @@ Read `docs/RAZORPAY_SETUP.md`. Payment is not live. The deployed checkout functi
 - Compress and size approved imagery for mobile and fast loading, and write accurate alt text without exposing private identifying details.
 
 ## Project separation, cost and change approval
-- Treat `avnishahirwar/ahirwarsamaj` as an independent website. Do not merge or share its code, database, storage, analytics, deployment or domains with Friendly Calculator (`https://friendlycalculator.in`).
+- Treat `avnishahirwar/ahirwarsangam` as an independent website. Do not merge or share its code, database, storage, analytics, deployment or domains with Friendly Calculator (`https://friendlycalculator.in`).
 - Preserve existing work. No removal, destructive change, feature disablement or reorganisation without the owner's explicit approval after explaining benefits and consequences.
 - Use free hosting and service tiers. Do not create paid resources or incur recurring charges; domain registration is the only planned user expense.
 - Keep English as the primary language and Hindi as the secondary language. Use the same wine-and-gold `अ` emblem and Ahirwar Samaj wordmark across navigation, login and footer surfaces.

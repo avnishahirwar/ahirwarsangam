@@ -1,5 +1,74 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>अहिरवार समाज सदस्यता योजना | Silver Gold Platinum</title><meta name="description" content="अहिरवार समाज सदस्यता की प्रस्तावित योजनाएँ: Free ₹0, Silver ₹99, Gold ₹199 और Platinum ₹399।"><link rel="canonical" href="https://ahirwarsangam.com/hi/membership">
 <link rel="alternate" hreflang="en" href="https://ahirwarsangam.com/membership">
 <link rel="alternate" hreflang="hi" href="https://ahirwarsangam.com/hi/membership">
-<link rel="alternate" hreflang="x-default" href="https://ahirwarsangam.com/membership"><meta name="robots" content="index,follow">
-</head><body><style>body{max-width:900px;margin:42px auto;padding:0 20px;font:16px/1.8 system-ui;color:#302629;background:#fbf7f1}a{color:#722f3d}h1,h2{font-family:Georgia,serif;color:#4c1f2b}.card{background:white;border:1px solid #eadfd4;border-radius:10px;padding:18px;margin:14px 0}.muted{color:#756b67;font-size:13px}.btn{display:inline-block;padding:10px 16px;border-radius:7px;background:#722f3d;color:white}</style><a href="./" style="display:inline-flex;align-items:center;gap:9px;color:#722f3d;font-weight:700;text-decoration:none"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#722f3d;color:#f6dcae;display:inline-grid;place-items:center;font:21px Georgia;border:2px solid #c79a58">अ</span><span>अहिरवार समाज</span></a><h1>सदस्यता योजनाएँ</h1><p>अधिक सुविधाओं के लिए प्रस्तावित सदस्यता विकल्प। भुगतान अभी सक्रिय नहीं है।</p><div class="card"><h2>Free — ₹0</h2><p>मूल खाता और सार्वजनिक सामुदायिक जानकारी।</p></div><div class="card"><h2>Silver — ₹99 / 30 दिन</h2><p>अतिरिक्त प्रोफाइल खोज सुविधाएँ (प्रस्तावित)।</p></div><div class="card"><h2>Gold — ₹199 / 60 दिन</h2><p>प्राथमिकता प्रोफाइल दृश्यता (प्रस्तावित)।</p></div><div class="card"><h2>Platinum — ₹399 / 90 दिन</h2><p>प्रीमियम प्रोफाइल हाइलाइट (प्रस्तावित)।</p></div><p class="muted">ये निश्चित अवधि की एकमुश्त प्रस्तावित सदस्यताएँ हैं, ऑटो-रिन्यू होने वाले भुगतान नहीं।</p><a href="../membership.html">English version</a><nav aria-label="नीतियाँ" style="margin:24px auto;text-align:center;font-size:13px"><a href="refund.html">रिफंड और रद्दीकरण नीति</a> · <a href="terms.html">उपयोग की शर्तें</a> · <a href="privacy.html">गोपनीयता नीति</a></nav></body></html>
+<link rel="alternate" hreflang="x-default" href="https://ahirwarsangam.com/membership"><meta name="robots" content="index,follow"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../assets/js/supabase-config.js"></script>
+</head><body><style>body{max-width:900px;margin:42px auto;padding:0 20px;font:16px/1.8 system-ui;color:#302629;background:#fbf7f1}a{color:#722f3d}h1,h2{font-family:Georgia,serif;color:#4c1f2b}.card{background:white;border:1px solid #eadfd4;border-radius:10px;padding:18px;margin:14px 0}.muted{color:#756b67;font-size:13px}.btn{display:inline-block;padding:10px 16px;border-radius:7px;background:#722f3d;color:white}</style><a href="./" style="display:inline-flex;align-items:center;gap:9px;color:#722f3d;font-weight:700;text-decoration:none"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#722f3d;color:#f6dcae;display:inline-grid;place-items:center;font:21px Georgia;border:2px solid #c79a58">अ</span><span>अहिरवार समाज</span></a><h1>सदस्यता योजनाएँ</h1><p>अधिक सुविधाओं के लिए प्रस्तावित सदस्यता विकल्प। भुगतान अभी सक्रिय नहीं है।</p><div class="card"><h2>Free — ₹0</h2><p>मूल खाता और सार्वजनिक सामुदायिक जानकारी।</p></div><div class="card"><h2>Silver — ₹99 / 30 दिन</h2><p>अतिरिक्त प्रोफाइल खोज सुविधाएँ (प्रस्तावित)।</p><button class="btn" data-plan="silver" type="button">UPI से भुगतान करें</button></div><div class="card"><h2>Gold — ₹199 / 60 दिन</h2><p>प्राथमिकता प्रोफाइल दृश्यता (प्रस्तावित)।</p><button class="btn" data-plan="gold" type="button">UPI से भुगतान करें</button></div><div class="card"><h2>Platinum — ₹399 / 90 दिन</h2><p>प्रीमियम प्रोफाइल हाइलाइट (प्रस्तावित)।</p><button class="btn" data-plan="platinum" type="button">UPI से भुगतान करें</button></div><p class="muted">ये निश्चित अवधि की एकमुश्त प्रस्तावित सदस्यताएँ हैं, ऑटो-रिन्यू होने वाले भुगतान नहीं।</p><p class="card" id="hiStatus" role="status" aria-live="polite">भुगतान अभी सक्रिय नहीं है।</p><div class="card" id="upiPanel" hidden aria-live="polite">
+<h2>UPI भुगतान विवरण</h2>
+<p><strong>व्यापारी UPI ID:</strong> <code id="upiVpa"></code> <button class="btn" id="copyUpiVpa" type="button">कॉपी</button></p>
+<p><strong>राशि:</strong> <span id="upiAmount"></span></p>
+<p><strong>भुगतान संदर्भ:</strong> <code id="upiReference"></code> <button class="btn" id="copyUpiReference" type="button">कॉपी</button></p>
+<a class="btn" id="upiOpenApp" href="#" style="display:inline-block;text-decoration:none">UPI ऐप खोलें</a>
+<p class="muted">भुगतान के बाद UTR/UPI Transaction Reference दर्ज करें। बैंक खाते में वास्तविक राशि आने की Admin जाँच के बाद ही सदस्यता सक्रिय होगी। केवल स्क्रीनशॉट या ऐप का success संदेश सदस्यता सक्रिय नहीं करता।</p>
+<form id="upiClaimForm">
+<label for="upiUtr"><strong>UPI Transaction Reference / UTR</strong></label>
+<input id="upiUtr" name="utr" type="text" inputmode="text" minlength="8" maxlength="35" pattern="[A-Za-z0-9-]{8,35}" autocomplete="off" required style="display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #ddcfc5;border-radius:7px">
+<button class="btn" type="submit">भुगतान संदर्भ जमा करें</button>
+</form>
+</div><a href="../membership.html">English version</a><nav aria-label="नीतियाँ" style="margin:24px auto;text-align:center;font-size:13px"><a href="refund.html">रिफंड और रद्दीकरण नीति</a> · <a href="terms.html">उपयोग की शर्तें</a> · <a href="privacy.html">गोपनीयता नीति</a></nav><script>
+(()=> {
+  const cfg=window.AHIRWAR_SUPABASE||{};
+  document.querySelectorAll('[data-plan]').forEach(btn=>{if(cfg.manualUpiEnabled){btn.textContent='UPI से भुगतान करें';btn.disabled=false;}else{btn.textContent='भुगतान अभी उपलब्ध नहीं';btn.disabled=true;}});
+  const status=document.getElementById('hiStatus');
+  const panel=document.getElementById('upiPanel');
+  let db=null,order=null;
+  if(cfg.url&&cfg.publishableKey&&window.supabase)db=window.supabase.createClient(cfg.url,cfg.publishableKey);
+  const message=(value)=>{status.textContent=value;};
+  const copy=async(value)=>{try{await navigator.clipboard.writeText(value);message('कॉपी हो गया।');}catch{message('कॉपी उपलब्ध नहीं है; कृपया टेक्स्ट चुनकर कॉपी करें।');}};
+  document.getElementById('copyUpiVpa').addEventListener('click',()=>copy(document.getElementById('upiVpa').textContent));
+  document.getElementById('copyUpiReference').addEventListener('click',()=>copy(document.getElementById('upiReference').textContent));
+  async function createOrder(btn){
+    if(!db){message('सुरक्षित भुगतान सेवा उपलब्ध नहीं है। कोई भुगतान शुरू नहीं हुआ।');return;}
+    const {data:{user},error:authError}=await db.auth.getUser();
+    if(authError||!user){location.href='../auth.html?mode=login';return;}
+    const {data,error}=await db.functions.invoke('create-upi-order',{body:{planCode:btn.dataset.plan}});
+    if(error)throw error;
+    if(!data||!data.orderId||!data.reference||!data.vpa||!data.payeeName||!data.amount)throw new Error('UPI व्यापारी सेटअप अभी पूरा नहीं है।');
+    order={orderId:data.orderId};
+    document.getElementById('upiVpa').textContent=data.vpa;
+    document.getElementById('upiAmount').textContent=(data.amount/100).toLocaleString('en-IN',{style:'currency',currency:'INR'});
+    document.getElementById('upiReference').textContent=data.reference;
+    const params=new URLSearchParams({pa:data.vpa,pn:data.payeeName,tr:data.reference,tn:'Ahirwar Samaj '+data.planName+' membership',am:(data.amount/100).toFixed(2),cu:'INR'});
+    document.getElementById('upiOpenApp').href='upi://pay?'+params.toString();
+    document.getElementById('upiUtr').value='';
+    document.getElementById('upiUtr').disabled=false;
+    document.querySelector('#upiClaimForm button[type="submit"]').disabled=false;
+    panel.hidden=false;
+    message('UPI ऑर्डर बन गया है। सही राशि और संदर्भ के साथ भुगतान करें।');
+    panel.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  document.querySelectorAll('[data-plan]').forEach(btn=>btn.addEventListener('click',async()=>{
+    btn.disabled=true;
+    try{
+      if(!cfg.manualUpiEnabled){message('भुगतान अभी सक्रिय नहीं है। कोई भुगतान शुरू नहीं हुआ।');return;}
+      await createOrder(btn);
+    }catch(error){message(error.message||'भुगतान शुरू नहीं हो सका।');}
+    finally{btn.disabled=false;}
+  }));
+  document.getElementById('upiClaimForm').addEventListener('submit',async(event)=>{
+    event.preventDefault();
+    if(!order){message('पहले नया UPI ऑर्डर बनाएँ।');return;}
+    const input=document.getElementById('upiUtr');
+    const submit=event.currentTarget.querySelector('button[type="submit"]');
+    const utr=input.value.trim();
+    if(!/^[A-Za-z0-9-]{8,35}$/.test(utr)){message('सही UTR दर्ज करें (8–35 अक्षर, अंक या hyphen)।');return;}
+    submit.disabled=true;
+    try{
+      const {data,error}=await db.functions.invoke('submit-upi-payment-reference',{body:{orderId:order.orderId,utr}});
+      if(error)throw error;
+      if(!data||!data.submitted)throw new Error('भुगतान संदर्भ जमा नहीं हो सका।');
+      input.disabled=true;
+      message('भुगतान संदर्भ जमा हो गया। बैंक क्रेडिट की Admin जाँच तक सदस्यता लंबित रहेगी। इस ऑर्डर के लिए दोबारा भुगतान न करें।');
+    }catch(error){message(error.message||'भुगतान संदर्भ जमा नहीं हो सका।');submit.disabled=false;}
+  });
+})();
+</script></body></html>

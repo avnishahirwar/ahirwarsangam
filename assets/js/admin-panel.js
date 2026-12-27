@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const hi=document.documentElement.lang==='hi',$=id=>document.getElementById(id),cfg=window.AHIRWAR_SUPABASE||{};
-const T=hi?{checking:'सुरक्षित लॉगिन जाँचा जा रहा है…',config:'बैकएंड कॉन्फ़िगरेशन उपलब्ध नहीं है।',login:'कृपया लॉगिन करें।',denied:'इस खाते को Admin या Moderator अनुमति नहीं है।',roleError:'भूमिका सत्यापित नहीं हुई।',profiles:'प्रोफाइल',pending:'लंबित समीक्षा',reports:'खुली रिपोर्ट',events:'प्रकाशित कार्यक्रम',directory:'प्रकाशित सूचियाँ',stories:'प्रकाशित कहानियाँ',empty:'कोई रिकॉर्ड नहीं मिला।',approve:'स्वीकृत करें',reject:'अस्वीकृत करें',pause:'रोकें',reopen:'दोबारा समीक्षा',publish:'प्रकाशित करें',unpublish:'अप्रकाशित करें',edit:'संपादित करें',all:'सभी',updated:'स्थिति अपडेट हुई।',noUpdate:'कोई रिकॉर्ड अपडेट नहीं हुआ।',payments:'भुगतान सुविधा बंद है। कोई Checkout नहीं होगा।',plansNote:'योजनाएँ केवल देखने के लिए हैं; कीमत नहीं बदलेगी।',consent:'प्रकाशन के लिए स्पष्ट दर्ज सहमति आवश्यक है।',draft:'ड्राफ्ट',published:'प्रकाशित',open:'नई',reviewing:'समीक्षा में',resolved:'हल',dismissed:'बंद'}:{checking:'Verifying secure sign-in…',config:'Backend configuration is unavailable.',login:'Please sign in to continue.',denied:'This account does not have Admin or Moderator permission.',roleError:'Your role could not be verified.',profiles:'Profiles',pending:'Pending review',reports:'Open reports',events:'Published events',directory:'Published listings',stories:'Published stories',empty:'No records found.',approve:'Approve',reject:'Reject',pause:'Pause',reopen:'Reopen review',publish:'Publish',unpublish:'Unpublish',edit:'Edit',all:'All',updated:'Status updated.',noUpdate:'No record was updated.',payments:'Payments are disabled. No checkout is available.',plansNote:'Plans are read-only here; prices are unchanged.',consent:'Explicit documented consent is required before publication.',draft:'Draft',published:'Published',open:'Open',reviewing:'Reviewing',resolved:'Resolved',dismissed:'Dismissed'};
+const T=hi?{checking:'सुरक्षित लॉगिन जाँचा जा रहा है…',config:'बैकएंड कॉन्फ़िगरेशन उपलब्ध नहीं है।',login:'कृपया लॉगिन करें।',denied:'इस खाते को Admin या Moderator अनुमति नहीं है।',roleError:'भूमिका सत्यापित नहीं हुई।',profiles:'प्रोफाइल',pending:'लंबित समीक्षा',reports:'खुली रिपोर्ट',events:'प्रकाशित कार्यक्रम',directory:'प्रकाशित सूचियाँ',stories:'प्रकाशित कहानियाँ',empty:'कोई रिकॉर्ड नहीं मिला।',approve:'स्वीकृत करें',reject:'अस्वीकृत करें',pause:'रोकें',reopen:'दोबारा समीक्षा',publish:'प्रकाशित करें',unpublish:'अप्रकाशित करें',edit:'संपादित करें',all:'सभी',updated:'स्थिति अपडेट हुई।',noUpdate:'कोई रिकॉर्ड अपडेट नहीं हुआ।',payments:'भुगतान अभी सक्रिय नहीं है। Direct UPI चालू होने पर भी बैंक क्रेडिट की Admin जाँच आवश्यक होगी।',plansNote:'योजनाएँ केवल देखने के लिए हैं; कीमत नहीं बदलेगी।',consent:'प्रकाशन के लिए स्पष्ट दर्ज सहमति आवश्यक है।',draft:'ड्राफ्ट',published:'प्रकाशित',open:'नई',reviewing:'समीक्षा में',resolved:'हल',dismissed:'बंद'}:{checking:'Verifying secure sign-in…',config:'Backend configuration is unavailable.',login:'Please sign in to continue.',denied:'This account does not have Admin or Moderator permission.',roleError:'Your role could not be verified.',profiles:'Profiles',pending:'Pending review',reports:'Open reports',events:'Published events',directory:'Published listings',stories:'Published stories',empty:'No records found.',approve:'Approve',reject:'Reject',pause:'Pause',reopen:'Reopen review',publish:'Publish',unpublish:'Unpublish',edit:'Edit',all:'All',updated:'Status updated.',noUpdate:'No record was updated.',payments:'Payments are not active yet. Direct UPI, when enabled, still requires Admin bank-credit verification.',plansNote:'Plans are read-only here; prices are unchanged.',consent:'Explicit documented consent is required before publication.',draft:'Draft',published:'Published',open:'Open',reviewing:'Reviewing',resolved:'Resolved',dismissed:'Dismissed'};
 let db,user,currentRole=null,profiles=[],accountPage=0,accountHasMore=false;
 function n(t,c,s){const x=document.createElement(t);if(c)x.className=c;if(s!==undefined)x.textContent=String(s);return x}
 function clear(x){x.replaceChildren()}
@@ -173,14 +173,41 @@ async function loadMembershipLedger(){
   rows.forEach(r=>x.list.append(card(r.plan_code+' · '+r.user_id,
     (hi?'आरंभ: ':'Starts: ')+date(r.starts_at)+' · '+(hi?'समाप्ति: ':'Ends: ')+date(r.ends_at)+' · '+date(r.created_at),r.status)));
 }
+async function reviewManualUpiPayment(r,decision){
+  if(currentRole!=='admin'){toast(hi?'केवल Admin बैंक भुगतान सत्यापित कर सकता है।':'Only an Admin can verify bank payments.',true);return;}
+  const approve=decision==='approve';
+  const promptText=approve
+    ?(hi?'क्या आपने बैंक स्टेटमेंट में इस UTR और सही राशि का वास्तविक क्रेडिट जाँच लिया है? पुष्टि के बाद सदस्यता सक्रिय होगी।':'Have you checked the bank statement and confirmed this exact UTR and amount were credited? Confirming will activate the membership.')
+    :(hi?'क्या आप इस UPI भुगतान दावे को अस्वीकृत करना चाहते हैं? पहले बैंक रिकॉर्ड जाँचें।':'Reject this UPI payment claim? Check the bank record before rejecting.');
+  if(!window.confirm(promptText))return;
+  try{
+    const {data,error}=await db.functions.invoke('admin-verify-upi-payment',{body:{orderId:r.id,decision,confirmBankCredit:approve}});
+    if(error)throw error;
+    toast(approve?(hi?'बैंक क्रेडिट सत्यापित; सदस्यता सक्रिय हुई।':'Bank credit verified; membership activated.'):(hi?'भुगतान दावा अस्वीकृत हुआ।':'Payment claim rejected.'));
+    await Promise.all([loadPaymentLedger(),loadMembershipLedger(),metrics()]);
+  }catch(error){toast(error.message||(hi?'भुगतान समीक्षा विफल हुई।':'Payment review failed.'),true);}
+}
 async function loadPaymentLedger(){
   if(!extraPanels.paymentOrders)return;
-  const {data,error}=await db.from('payment_orders').select('id,user_id,plan_code,provider,amount_paise,currency,status,created_at,paid_at').order('created_at',{ascending:false}).limit(100);
+  const {data,error}=await db.from('payment_orders').select('id,user_id,plan_code,provider,provider_order_id,provider_payment_id,amount_paise,currency,status,created_at,paid_at').order('created_at',{ascending:false}).limit(100);
   const x=extraPanels.paymentOrders;clear(x.list);if(error){x.status.textContent=error.message;empty(x.list);return;}
   const rows=data||[];x.status.textContent=rows.length+(hi?' रिकॉर्ड':' records');if(!rows.length){empty(x.list);return;}
-  rows.forEach(r=>x.list.append(card(r.plan_code+' · '+r.user_id,
-    (r.amount_paise/100).toLocaleString('en-IN',{style:'currency',currency:r.currency||'INR'})+' · '+r.provider+' · '+date(r.created_at)+(r.paid_at?' · '+date(r.paid_at):''),
-    r.status)));
+  rows.forEach(r=>{
+    const detail=[
+      (r.amount_paise/100).toLocaleString('en-IN',{style:'currency',currency:r.currency||'INR'}),
+      r.provider,
+      date(r.created_at),
+      r.provider_order_id?(hi?'ऑर्डर संदर्भ: ':'Order reference: ')+r.provider_order_id:'',
+      r.provider_payment_id?(hi?'UTR: ':'UTR: ')+r.provider_payment_id:'',
+      r.paid_at?date(r.paid_at):''
+    ].filter(Boolean).join(' · ');
+    const actions=[];
+    if(currentRole==='admin'&&r.provider==='upi_manual'&&r.status==='created'&&r.provider_payment_id){
+      actions.push(button(hi?'बैंक क्रेडिट जाँचकर सक्रिय करें':'Verify bank credit & activate',()=>reviewManualUpiPayment(r,'approve')));
+      actions.push(button(hi?'अस्वीकृत करें':'Reject claim',()=>reviewManualUpiPayment(r,'reject'),true));
+    }
+    x.list.append(card(r.plan_code+' · '+r.user_id,detail,r.status,actions));
+  });
 }
 async function loadLegacyProfiles(){
   if(!extraPanels.legacyProfiles)return;

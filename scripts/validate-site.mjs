@@ -24,7 +24,7 @@ for (const file of htmlFiles) {
   if (!/<html\s+lang=["'](en|hi)["']/i.test(text)) errors.push(rel + ': missing supported html lang');
   const refs = [...text.matchAll(/(?:href|src)=["']([^"'#]+)["']/gi)].map(m => m[1]);
   for (const ref of refs) {
-    if (/^(https?:|mailto:|tel:|data:|javascript:|\/\/)/i.test(ref)) continue;
+    if (/^(https?:|mailto:|tel:|data:|javascript:|upi:|\/\/)/i.test(ref)) continue;
     const clean = decodeURIComponent(ref.split('?')[0]);
     // Root-relative paths resolve from the deployed site root, not the runner's filesystem root.
     const target = ref.startsWith('/') ? path.resolve(root, '.' + clean) : path.resolve(path.dirname(file), clean);

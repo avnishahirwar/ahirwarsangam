@@ -62,6 +62,7 @@ document.getElementById('upiClaimForm').addEventListener('submit',async(event)=>
     showStatus('Payment reference submitted. Membership is pending until an Admin verifies the matching bank credit. Do not pay again for this order.');
   }catch(error){showStatus(error.message||'The payment reference could not be submitted.');submit.disabled=false;}
 });
+document.querySelectorAll('[data-plan]').forEach(btn=>{if(cfg.manualUpiEnabled)btn.textContent='Pay with UPI';else if(!cfg.paymentsEnabled){btn.disabled=true;btn.textContent='Payments not active';}});
 document.querySelectorAll('[data-plan]').forEach(btn=>btn.addEventListener('click',async()=>{
   btn.disabled=true;
   try{

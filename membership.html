@@ -2,8 +2,87 @@
 <link rel="alternate" hreflang="en" href="https://ahirwarsangam.com/membership">
 <link rel="alternate" hreflang="hi" href="https://ahirwarsangam.com/hi/membership">
 <link rel="alternate" hreflang="x-default" href="https://ahirwarsangam.com/membership"><script src="https://checkout.razorpay.com/v1/checkout.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase-config.js"></script><style>body{margin:0;background:#fbf7f1;color:#302629;font:15px/1.6 system-ui}.wrap{max-width:1050px;margin:38px auto;padding:0 18px}.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:white;border:1px solid #eadfd4;border-radius:12px;padding:22px}.card.featured{border:2px solid #c79a58}.price{font:36px Georgia;color:#722f3d}.muted{font-size:12px;color:#756b67}.btn{width:100%;padding:12px;background:#722f3d;color:white;border:0;border-radius:7px;cursor:pointer}.status{margin-top:18px;padding:12px;background:#fff3e1;border-radius:8px;font-size:13px}@media(max-width:760px){.plans{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.plans{grid-template-columns:1fr}}</style><meta name="robots" content="index,follow">
-</head><body><main class="wrap"><a href="./" style="display:inline-flex;align-items:center;gap:9px;color:#722f3d;font-weight:700;text-decoration:none"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#722f3d;color:#f6dcae;display:inline-grid;place-items:center;font:21px Georgia;border:2px solid #c79a58">अ</span><span>Ahirwar Samaj</span></a><h1>Membership plans</h1><p class="muted">Choose a plan to support the community platform and access additional matchmaking features. Current prices are introductory proposals; payments remain disabled until merchant onboarding, backend configuration and owner approval are complete.</p><section class="plans"><article class="card"><h2>Free</h2><div class="price">₹0</div><p>Basic member account and community resources.</p><button class="btn" onclick="location.href='auth.html?mode=signup'">Join free</button></article><article class="card"><h2>Silver</h2><div class="price">₹99</div><p>30 days · Enhanced discovery tools</p><button class="btn" data-plan="silver">Continue</button></article><article class="card featured"><h2>Gold</h2><div class="price">₹199</div><p>60 days · Priority visibility</p><button class="btn" data-plan="gold">Continue</button></article><article class="card"><h2>Platinum</h2><div class="price">₹399</div><p>90 days · Premium highlight</p><button class="btn" data-plan="platinum">Continue</button></article></section><p class="status" id="status" role="status" aria-live="polite">Payments are not active in this preview. Do not enter payment details here.</p><p class="muted">These are fixed-term, one-time membership purchases, not automatic recurring debits. A separate opt-in and updated terms would be required before any auto-renewal feature.</p></main><script>
-const cfg=window.AHIRWAR_SUPABASE||{};let supa=null;if(cfg.url&&cfg.publishableKey&&!cfg.url.includes('YOUR_'))supa=window.supabase.createClient(cfg.url,cfg.publishableKey);
-document.querySelectorAll('[data-plan]').forEach(btn=>btn.addEventListener('click',async()=>{const status=document.getElementById('status');if(!supa||!cfg.paymentsEnabled){status.textContent='Payments are not enabled yet. No payment has been initiated.';return;}btn.disabled=true;try{const {data:{user}}=await supa.auth.getUser();if(!user){location.href='auth.html?mode=login';return;}if(!window.Razorpay)throw new Error('Secure checkout library unavailable.');const {data:order,error}=await supa.functions.invoke('create-razorpay-order',{body:{planCode:btn.dataset.plan}});if(error)throw error;if(!order||!order.orderId||!order.keyId)throw new Error((order&&order.error)||'Payment setup is incomplete.');const checkout=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,name:'Ahirwar Samaj',description:order.planName+' membership',order_id:order.orderId,handler:async response=>{status.textContent='Verifying payment securely…';try{const {data,error}=await supa.functions.invoke('verify-razorpay-payment',{body:response});if(error)throw error;status.textContent=data&&data.verified?'Payment verified. Membership status updated.':'Payment received; membership verification is pending.';}catch(err){status.textContent=(err&&err.message)||'Payment verification is pending. Please contact support before retrying.';}},theme:{color:'#722f3d'}});checkout.on('payment.failed',()=>{status.textContent='Payment did not complete. No membership was activated.';});checkout.open();}catch(e){status.textContent=e.message||'Payment is not configured. No payment was taken.';}finally{btn.disabled=false;}}));
-const selected=new URLSearchParams(location.search).get('plan');if(selected){const btn=document.querySelector('[data-plan="'+selected+'"]');if(btn)btn.scrollIntoView({block:'center'});}
+</head><body><main class="wrap"><a href="./" style="display:inline-flex;align-items:center;gap:9px;color:#722f3d;font-weight:700;text-decoration:none"><span aria-hidden="true" style="width:34px;height:34px;border-radius:50%;background:#722f3d;color:#f6dcae;display:inline-grid;place-items:center;font:21px Georgia;border:2px solid #c79a58">अ</span><span>Ahirwar Samaj</span></a><h1>Membership plans</h1><p class="muted">Choose a plan to support the community platform and access additional matchmaking features. Current prices are introductory proposals; payments remain disabled until merchant onboarding, backend configuration and owner approval are complete.</p><section class="plans"><article class="card"><h2>Free</h2><div class="price">₹0</div><p>Basic member account and community resources.</p><button class="btn" onclick="location.href='auth.html?mode=signup'">Join free</button></article><article class="card"><h2>Silver</h2><div class="price">₹99</div><p>30 days · Enhanced discovery tools</p><button class="btn" data-plan="silver">Continue</button></article><article class="card featured"><h2>Gold</h2><div class="price">₹199</div><p>60 days · Priority visibility</p><button class="btn" data-plan="gold">Continue</button></article><article class="card"><h2>Platinum</h2><div class="price">₹399</div><p>90 days · Premium highlight</p><button class="btn" data-plan="platinum">Continue</button></article></section><p class="status" id="status" role="status" aria-live="polite">Payments are not active in this preview. Do not enter payment details here.</p><p class="muted">These are fixed-term, one-time membership purchases, not automatic recurring debits. A separate opt-in and updated terms would be required before any auto-renewal feature.</p><section class="card" id="upiPanel" hidden aria-live="polite">
+<h2>Pay by UPI</h2>
+<p id="upiOrderMessage">Complete the UPI transfer using the details below.</p>
+<p><strong>Merchant UPI ID:</strong> <code id="upiVpa"></code> <button class="btn" style="width:auto;padding:5px 9px" id="copyUpiVpa" type="button">Copy</button></p>
+<p><strong>Amount:</strong> <span id="upiAmount"></span></p>
+<p><strong>Payment reference:</strong> <code id="upiReference"></code> <button class="btn" style="width:auto;padding:5px 9px" id="copyUpiReference" type="button">Copy</button></p>
+<a class="btn" id="upiOpenApp" href="#" style="display:inline-block;text-align:center;text-decoration:none">Open UPI app</a>
+<p class="muted">After paying, enter the UPI transaction reference (UTR). Your membership will remain pending until an Admin checks the matching credit in the merchant bank account. A screenshot or a success screen alone does not activate membership.</p>
+<form id="upiClaimForm">
+<label for="upiUtr"><strong>UPI transaction reference / UTR</strong></label>
+<input id="upiUtr" name="utr" type="text" inputmode="text" minlength="8" maxlength="35" pattern="[A-Za-z0-9-]{8,35}" autocomplete="off" required style="display:block;width:100%;padding:11px;margin:8px 0;border:1px solid #ddcfc5;border-radius:7px">
+<button class="btn" type="submit">Submit payment reference</button>
+</form>
+</section></main><script>
+const cfg=window.AHIRWAR_SUPABASE||{};
+let supa=null,manualOrder=null;
+if(cfg.url&&cfg.publishableKey&&!cfg.url.includes('YOUR_')&&window.supabase)supa=window.supabase.createClient(cfg.url,cfg.publishableKey);
+const statusBox=document.getElementById('status');
+const upiPanel=document.getElementById('upiPanel');
+const showStatus=(message)=>{statusBox.textContent=message;};
+const copyText=async(value)=>{try{await navigator.clipboard.writeText(value);showStatus('Copied to clipboard.');}catch{showStatus('Copy is unavailable on this browser. Please select and copy the value.');}};
+document.getElementById('copyUpiVpa').addEventListener('click',()=>copyText(document.getElementById('upiVpa').textContent));
+document.getElementById('copyUpiReference').addEventListener('click',()=>copyText(document.getElementById('upiReference').textContent));
+async function startManualUpi(btn){
+  if(!supa){showStatus('Secure payment service is unavailable. No payment was initiated.');return;}
+  const {data:{user},error:authError}=await supa.auth.getUser();
+  if(authError||!user){location.href='auth.html?mode=login';return;}
+  const {data:order,error}=await supa.functions.invoke('create-upi-order',{body:{planCode:btn.dataset.plan}});
+  if(error)throw error;
+  if(!order||!order.orderId||!order.reference||!order.vpa||!order.payeeName||!order.amount)throw new Error((order&&order.error)||'UPI merchant setup is incomplete.');
+  manualOrder={orderId:order.orderId,reference:order.reference};
+  document.getElementById('upiVpa').textContent=order.vpa;
+  document.getElementById('upiAmount').textContent=(order.amount/100).toLocaleString('en-IN',{style:'currency',currency:'INR'});
+  document.getElementById('upiReference').textContent=order.reference;
+  const params=new URLSearchParams({pa:order.vpa,pn:order.payeeName,tr:order.reference,tn:'Ahirwar Samaj '+order.planName+' membership',am:(order.amount/100).toFixed(2),cu:'INR'});
+  document.getElementById('upiOpenApp').href='upi://pay?'+params.toString();
+  document.getElementById('upiClaimForm').hidden=false;
+  document.getElementById('upiUtr').value='';
+  document.getElementById('upiUtr').disabled=false;
+  document.querySelector('#upiClaimForm button[type="submit"]').disabled=false;
+  upiPanel.hidden=false;
+  showStatus('UPI order created. Pay the exact amount and include the payment reference shown above.');
+  upiPanel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('upiClaimForm').addEventListener('submit',async(event)=>{
+  event.preventDefault();
+  if(!manualOrder){showStatus('Create a new UPI order before submitting a transaction reference.');return;}
+  const input=document.getElementById('upiUtr');
+  const submit=event.currentTarget.querySelector('button[type="submit"]');
+  const utr=input.value.trim();
+  if(!/^[A-Za-z0-9-]{8,35}$/.test(utr)){showStatus('Enter a valid UPI transaction reference (8–35 letters, numbers or hyphens).');return;}
+  submit.disabled=true;
+  try{
+    const {data,error}=await supa.functions.invoke('submit-upi-payment-reference',{body:{orderId:manualOrder.orderId,utr}});
+    if(error)throw error;
+    if(!data||!data.submitted)throw new Error('The payment reference could not be submitted.');
+    input.disabled=true;
+    showStatus('Payment reference submitted. Membership is pending until an Admin verifies the matching bank credit. Do not pay again for this order.');
+  }catch(error){showStatus(error.message||'The payment reference could not be submitted.');submit.disabled=false;}
+});
+document.querySelectorAll('[data-plan]').forEach(btn=>btn.addEventListener('click',async()=>{
+  btn.disabled=true;
+  try{
+    if(cfg.manualUpiEnabled){await startManualUpi(btn);return;}
+    if(!supa||!cfg.paymentsEnabled){showStatus('Payments are not enabled yet. No payment has been initiated.');return;}
+    const {data:{user}}=await supa.auth.getUser();
+    if(!user){location.href='auth.html?mode=login';return;}
+    if(!window.Razorpay)throw new Error('Secure checkout library unavailable.');
+    const {data:order,error}=await supa.functions.invoke('create-razorpay-order',{body:{planCode:btn.dataset.plan}});
+    if(error)throw error;
+    if(!order||!order.orderId||!order.keyId)throw new Error((order&&order.error)||'Payment setup is incomplete.');
+    const checkout=new Razorpay({key:order.keyId,amount:order.amount,currency:order.currency,name:'Ahirwar Samaj',description:order.planName+' membership',order_id:order.orderId,handler:async response=>{
+      showStatus('Verifying payment securely…');
+      try{const {data,error}=await supa.functions.invoke('verify-razorpay-payment',{body:response});if(error)throw error;showStatus(data&&data.verified?'Payment verified. Membership status updated.':'Payment received; membership verification is pending.');}
+      catch(err){showStatus(err.message||'Payment verification is pending. Please contact support before retrying.');}
+    },theme:{color:'#722f3d'}});
+    checkout.on('payment.failed',()=>showStatus('Payment did not complete. No membership was activated.'));
+    checkout.open();
+  }catch(error){showStatus(error.message||'Payment setup is incomplete. No payment was taken.');}
+  finally{btn.disabled=false;}
+}));
+const selected=new URLSearchParams(location.search).get('plan');
+if(selected){const btn=document.querySelector('[data-plan="'+selected+'"]');if(btn)btn.scrollIntoView({block:'center'});}
 </script><nav aria-label="Policies" style="margin:24px auto;text-align:center;font-size:13px"><a href="refund.html">Refund &amp; Cancellation</a> · <a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a></nav></body></html>

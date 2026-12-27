@@ -17,6 +17,7 @@
 </div><a href="../membership.html">English version</a><nav aria-label="नीतियाँ" style="margin:24px auto;text-align:center;font-size:13px"><a href="refund.html">रिफंड और रद्दीकरण नीति</a> · <a href="terms.html">उपयोग की शर्तें</a> · <a href="privacy.html">गोपनीयता नीति</a></nav><script>
 (()=> {
   const cfg=window.AHIRWAR_SUPABASE||{};
+  document.querySelectorAll('[data-plan]').forEach(btn=>{if(cfg.manualUpiEnabled){btn.textContent='UPI से भुगतान करें';btn.disabled=false;}else{btn.textContent='भुगतान अभी उपलब्ध नहीं';btn.disabled=true;}});
   const status=document.getElementById('hiStatus');
   const panel=document.getElementById('upiPanel');
   let db=null,order=null;

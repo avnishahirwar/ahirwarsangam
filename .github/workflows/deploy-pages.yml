@@ -42,6 +42,16 @@ jobs:
         run: node scripts/validate-location-data.mjs
       - name: Check admin panel JavaScript syntax
         run: node --check assets/js/admin-panel.js
+      - name: Check bilingual manual UPI payment page scripts
+        run: |
+          node --check assets/js/supabase-config.js
+          node scripts/validate-manual-upi.mjs
+      - name: Install Deno for Edge Function validation
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Type-check manual UPI Edge Functions
+        run: deno check supabase/functions/create-upi-order/index.ts supabase/functions/submit-upi-payment-reference/index.ts supabase/functions/admin-verify-upi-payment/index.ts
       - name: Check public community listings JavaScript syntax
         run: node --check assets/js/community-listings.js
       - name: Validate published contact details

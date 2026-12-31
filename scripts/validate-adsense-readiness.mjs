@@ -35,7 +35,10 @@ for (const file of editorialPages) {
   const html = fs.readFileSync(file, 'utf8');
   assert.ok(!/name=["']robots["'][^>]*noindex/i.test(html), file + ' must remain indexable');
   assert.ok(html.includes('rel="canonical"'), file + ' must declare a canonical URL');
-  assert.ok(html.includes('/privacy.html') || html.includes('/hi/privacy.html'), file + ' must expose the privacy policy');
+  const privacyLinks = file.startsWith('hi/')
+    ? ['href="/hi/privacy"', 'href="/hi/privacy.html"']
+    : ['href="/privacy"', 'href="/privacy.html"'];
+  assert.ok(privacyLinks.some(link => html.includes(link)), file + ' must expose the privacy policy on its canonical language route');
 }
 
 const protectedPages = [

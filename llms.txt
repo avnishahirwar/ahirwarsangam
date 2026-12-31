@@ -15,8 +15,8 @@ The canonical production domain is https://ahirwarsangam.com/. The www hostname 
 - [अहिरवार संगम के बारे में](https://ahirwarsangam.com/hi/about): Hindi project information.
 - [Public Ahirwar bride and groom profiles](https://ahirwarsangam.com/profiles/): eight limited listings, seven groom profiles and one bride profile.
 - [अहिरवार युवक-युवतियों के सार्वजनिक परिचय](https://ahirwarsangam.com/hi/profiles/): Hindi profile directory.
-- [Ahirwar matrimonial biodata guide](https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html): practical biodata guidance.
-- [अहिरवार विवाह बायोडाटा मार्गदर्शिका](https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide.html): Hindi biodata guidance.
+- [Ahirwar matrimonial biodata guide](https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide): practical biodata guidance.
+- [अहिरवार विवाह बायोडाटा मार्गदर्शिका](https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide): Hindi biodata guidance.
 - [Online matrimony safety guide](https://ahirwarsangam.com/blog/online-matrimony-safety-guide): practical precautions for profile privacy, consent, identity checks, scams and safe introductions.
 - [ऑनलाइन मैट्रिमोनी सुरक्षा मार्गदर्शिका](https://ahirwarsangam.com/hi/blog/online-matrimony-safety-guide): प्रोफाइल गोपनीयता, सहमति, पहचान की पुष्टि और सुरक्षित परिचय पर सुझाव।
 - [Questions to discuss before a matrimonial match](https://ahirwarsangam.com/blog/questions-before-a-match): topics for two adults and their families to discuss before making a decision.
@@ -29,11 +29,14 @@ The canonical production domain is https://ahirwarsangam.com/. The www hostname 
 - [सामान्य प्रश्न](https://ahirwarsangam.com/hi/faq): Hindi FAQs.
 - [Membership information](https://ahirwarsangam.com/membership): proposed plans; checkout is disabled.
 - [Contact and corrections](https://ahirwarsangam.com/contact): support, profile update, consent withdrawal and removal requests.
-- [Privacy policy](https://ahirwarsangam.com/privacy.html): privacy information.
-- [Terms of use](https://ahirwarsangam.com/terms.html): website terms.
-- [Refund and cancellation policy](https://ahirwarsangam.com/refund.html): draft policy information.
+- [Privacy policy](https://ahirwarsangam.com/privacy): privacy information.
+- [Terms of use](https://ahirwarsangam.com/terms): website terms.
+- [Refund and cancellation policy](https://ahirwarsangam.com/refund): draft policy information.
 - [AI and developer integrations](https://ahirwarsangam.com/ai-integrations): current integration information and API status.
 
+- [Editorial standards, authorship and corrections](https://ahirwarsangam.com/editorial-standards): publisher responsibility, content method, sourcing, profile-information limits and corrections.
+- [संपादकीय मानक, लेखकीय जिम्मेदारी और सुधार](https://ahirwarsangam.com/hi/editorial-standards): प्रकाशक की जिम्मेदारी, सामग्री तैयार करने की प्रक्रिया, स्रोत-जाँच और सुधार.
+ 
 ## Public matrimonial profile information
 The English and Hindi profile directories contain eight limited public listings: seven groom profiles and one bride profile. They were prepared from source biodata dated 2023. Current marital status and other details have not been reconfirmed; users should confirm current information directly with each profile owner. The platform owner has attested that written/WhatsApp publication permission is held; the underlying permission records were not independently inspected by the agent. A public listing is not proof of identity, background, current marital status or compatibility.
 

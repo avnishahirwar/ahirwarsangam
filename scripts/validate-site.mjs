@@ -35,9 +35,11 @@ for (const file of htmlFiles) {
     }
   }
 }
+if (!fs.existsSync(path.resolve(root, '404.html'))) errors.push('404.html: missing Cloudflare Pages not-found document');
+
 // Public pages must be indexable on the official Ahirwar Sangam domain.
 const publicPages = [
-  'index.html', 'hi/index.html', 'about.html', 'hi/about.html',
+  'index.html', 'hi/index.html', 'about.html', 'hi/about.html', 'editorial-standards.html', 'hi/editorial-standards.html',
   'matrimony.html', 'hi/matrimony.html', 'directory.html', 'hi/directory.html',
   'events.html', 'hi/events.html', 'membership.html', 'hi/membership.html',
   'faq.html', 'hi/faq.html', 'contact.html', 'hi/contact.html',
@@ -79,12 +81,14 @@ const sitemapUrls = sitemap.split('<loc>').slice(1).map(part => part.split('</lo
 // Keep every published bilingual editorial guide discoverable from both the sitemap and llms.txt.
 const llms = fs.readFileSync(path.resolve(root, 'llms.txt'), 'utf8');
 const editorialGuideUrls = [
-  'https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide.html',
-  'https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide.html',
+  'https://ahirwarsangam.com/blog/ahirwar-matrimonial-biodata-guide',
+  'https://ahirwarsangam.com/hi/blog/ahirwar-matrimonial-biodata-guide',
   'https://ahirwarsangam.com/blog/online-matrimony-safety-guide',
   'https://ahirwarsangam.com/hi/blog/online-matrimony-safety-guide',
   'https://ahirwarsangam.com/blog/questions-before-a-match',
-  'https://ahirwarsangam.com/hi/blog/questions-before-a-match'
+  'https://ahirwarsangam.com/hi/blog/questions-before-a-match',
+  'https://ahirwarsangam.com/editorial-standards',
+  'https://ahirwarsangam.com/hi/editorial-standards'
 ];
 for (const url of editorialGuideUrls) {
   if (!sitemapUrls.includes(url)) errors.push('sitemap.xml: editorial guide missing ' + url);
@@ -101,7 +105,7 @@ for (const route of privateNoindexRoutes) {
 }
 if (new Set(sitemapUrls).size !== sitemapUrls.length) errors.push('sitemap.xml: duplicate URLs found');
 
-const canonicalRouteSlugs = ["ahirwar-samaj","matrimony","about","directory","events","membership","faq","contact","ai-integrations"];
+const canonicalRouteSlugs = ["ahirwar-samaj","matrimony","about","directory","events","membership","faq","contact","ai-integrations","editorial-standards"];
 for (const slug of canonicalRouteSlugs) {
   const englishUrl = 'https://ahirwarsangam.com/' + slug;
   const hindiUrl = 'https://ahirwarsangam.com/hi/' + slug;

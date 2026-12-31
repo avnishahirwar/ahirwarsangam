@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Ahirwar Sangam</title><desc id="desc">The Ahirwar Sangam lettermark in wine and gold.</desc>
+<rect width="512" height="512" rx="256" fill="#722f3d"/>
+<circle cx="256" cy="256" r="220" fill="none" stroke="#c79a58" stroke-width="12"/>
+<circle cx="256" cy="256" r="200" fill="none" stroke="#f6dcae" stroke-opacity=".28" stroke-width="2"/>
+<text x="256" y="342" text-anchor="middle" fill="#f6dcae" font-family="Noto Serif Devanagari,serif" font-size="220" font-weight="700">अ</text>
+</svg>

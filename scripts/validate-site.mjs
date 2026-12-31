@@ -160,7 +160,7 @@ for (const rel of editorialGuideFiles) {
   const source = fs.readFileSync(path.resolve(root, rel), 'utf8');
   if (!source.includes('editorial-standards')) errors.push(rel + ': missing editorial standards link');
   if (!source.includes('Avnish Ahirwar') && !source.includes('अवनीश अहिरवार')) errors.push(rel + ': missing named editorial responsibility');
-  if (!source.includes('Last reviewed: 1 January 2027') && !source.includes('अंतिम समीक्षा:</strong> 1 जनवरी 2027')) {
+  if (!source.includes('Last reviewed:</strong> 1 January 2027') && !source.includes('अंतिम समीक्षा:</strong> 1 जनवरी 2027')) {
     errors.push(rel + ': missing current substantive review date');
   }
 }

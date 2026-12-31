@@ -146,6 +146,30 @@ if (!homeEnglishPreviewNotice.includes('limited public directory can be browsed 
   errors.push('index.html: preview notice must distinguish public browsing from account registration and payments');
 }
 
+ 
+// Keep named editorial responsibility and review dates visible on every bilingual guide.
+const editorialGuideFiles = [
+  'blog/ahirwar-matrimonial-biodata-guide.html',
+  'hi/blog/ahirwar-matrimonial-biodata-guide.html',
+  'blog/online-matrimony-safety-guide.html',
+  'hi/blog/online-matrimony-safety-guide.html',
+  'blog/questions-before-a-match.html',
+  'hi/blog/questions-before-a-match.html'
+];
+for (const rel of editorialGuideFiles) {
+  const source = fs.readFileSync(path.resolve(root, rel), 'utf8');
+  if (!source.includes('editorial-standards')) errors.push(rel + ': missing editorial standards link');
+  if (!source.includes('Avnish Ahirwar') && !source.includes('अवनीश अहिरवार')) errors.push(rel + ': missing named editorial responsibility');
+  if (!source.includes('Last reviewed: 1 January 2027') && !source.includes('अंतिम समीक्षा:</strong> 1 जनवरी 2027')) {
+    errors.push(rel + ': missing current substantive review date');
+  }
+}
+for (const rel of ['index.html', 'hi/index.html']) {
+  const source = fs.readFileSync(path.resolve(root, rel), 'utf8');
+  if (!source.includes('id="quick-faq"')) errors.push(rel + ': missing visible homepage FAQ');
+  if (!source.includes('FAQPage')) errors.push(rel + ': missing FAQ structured data');
+}
+if (!fs.existsSync(path.resolve(root, 'ahirwar-sangam-mark.svg'))) errors.push('ahirwar-sangam-mark.svg: missing organisation logo asset');
 
 if (errors.length) {
   console.error(errors.join('\n'));

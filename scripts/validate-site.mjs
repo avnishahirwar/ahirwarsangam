@@ -164,6 +164,15 @@ for (const rel of editorialGuideFiles) {
     errors.push(rel + ': missing current substantive review date');
   }
 }
+
+for (const rel of editorialGuideFiles) {
+  const source = fs.readFileSync(path.resolve(root, rel), 'utf8');
+  if (!source.includes('Commercial disclosure:</strong> This guide contains no affiliate links or paid sponsored placements') &&
+      !source.includes('व्यावसायिक खुलासा:</strong> इस मार्गदर्शिका में कोई affiliate link या भुगतान-आधारित sponsored placement नहीं है')) {
+    errors.push(rel + ': missing current affiliate and sponsorship disclosure');
+  }
+}
+
 for (const rel of ['index.html', 'hi/index.html']) {
   const source = fs.readFileSync(path.resolve(root, rel), 'utf8');
   if (!source.includes('id="quick-faq"')) errors.push(rel + ': missing visible homepage FAQ');

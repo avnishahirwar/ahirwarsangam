@@ -180,6 +180,21 @@ for (const rel of ['index.html', 'hi/index.html']) {
 }
 if (!fs.existsSync(path.resolve(root, 'ahirwar-sangam-mark.svg'))) errors.push('ahirwar-sangam-mark.svg: missing organisation logo asset');
 
+for (const rel of editorialGuideFiles) {
+  const source = fs.readFileSync(path.resolve(root, rel), 'utf8');
+  if (!source.includes('id="guide-faq"')) errors.push(rel + ': missing visible reader FAQ');
+  if (!source.includes('"@type":"FAQPage"')) errors.push(rel + ': missing FAQ structured data');
+  if (!source.includes('property="og:image"')) errors.push(rel + ': missing Open Graph image');
+  if (!source.includes('name="twitter:card" content="summary_large_image"')) errors.push(rel + ': missing large social card');
+}
+for (const rel of ['editorial-standards.html', 'hi/editorial-standards.html']) {
+  const source = fs.readFileSync(path.resolve(root, rel), 'utf8');
+  if (!source.includes('"@type":"Article"')) errors.push(rel + ': missing Article structured data');
+  if (!source.includes('"@type":"FAQPage"')) errors.push(rel + ': missing FAQ structured data');
+  if (!source.includes('property="og:image"')) errors.push(rel + ': missing Open Graph image');
+  if (!source.includes('name="twitter:card" content="summary_large_image"')) errors.push(rel + ': missing large social card');
+}
+
 if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
